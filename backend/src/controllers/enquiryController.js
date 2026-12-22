@@ -1,0 +1,259 @@
+import { isMongoReady } from '../config/db.js';
+import { Enquiry } from '../models/Enquiry.js';
+import { ALLOWED_ENQUIRY_STATUSES, isValidReferenceId } from '../middleware/validate.js';
+import { sendEnquiryEmails } from '../services/emailService.js';
+import {
+  addFallbackEnquiry,
+  deleteFallbackEnquiry,
+  generateReferenceId,
+  listFallbackEnquiries,
+  updateFallbackEnquiryEmailStatus,
+  updateFallbackEnquiryStatus,
+} from '../services/fallbackStore.js';
+import { sendError, sendSuccess } from '../utils/apiResponse.js';
+
+function formatEnquiryForClient(doc) {
+  const created = doc.createdDate ? new Date(doc.createdDate) : new Date();
+  return {
+    id: doc.referenceId || doc.id,
+    referenceId: doc.referenceId || doc.id,
+    submittedAt: created.toLocaleString('en-IN', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }),
+    createdAtIso: created.toISOString(),
+    fullName: doc.customerName || doc.fullName || '',
+    customerName: doc.customerName || doc.fullName || '',
+    companyName: doc.companyName || '',
+    mobile: doc.mobileNumber || doc.mobile || '',
+    mobileNumber: doc.mobileNumber || doc.mobile || '',
+    email: doc.email || '',
+    category: doc.enquiryCategory || doc.category || 'general',
+    enquiryCategory: doc.enquiryCategory || doc.category || 'general',
+    enquiryType:
+      doc.enquiryType ||
+      (doc.enquiryCategory === 'packaging'
+        ? 'Product Enquiry'
+        : doc.enquiryCategory === 'machinery' || doc.enquiryCategory === 'custom-dies'
+        ? 'Machinery Enquiry'
+        : 'General Enquiry'),
+    selectedProduct: doc.selectedProduct || '',
+    selectedMachinery: doc.selectedMachinery || '',
+    product: doc.productName || doc.selectedProduct || doc.selectedMachinery || doc.product || '',
+    productName: doc.productName || doc.selectedProduct || doc.selectedMachinery || doc.product || '',
+    quantity: doc.quantity || '',
+    message: doc.message || '',
+    status: doc.status || 'new',
+    emailNotificationSent: Boolean(doc.emailNotificationSent),
+  };
+}
+
+export async function createEnquiry(req, res, next) {
+  try {
+    const input = req.validatedEnquiry;
+    const referenceId = generateReferenceId('OT');
+    const now = new Date();
+    const mongoConfigured = Boolean((process.env.MONGO_URI || '').trim());
+
+    let saved;
+    let storage = 'local-fallback';
+
+    if (mongoConfigured) {
+      if (!isMongoReady()) {
+        console.error(`[Enquiry] Rejecting ${referenceId}: MONGO_URI is configured but MongoDB is disconnected.`);
+        return sendError(
+          res,
+          503,
+          'Our database service is temporarily unavailable. Please try again shortly.',
+          undefined,
+          'DATABASE_ERROR'
+        );
+      }
+      try {
+        saved = await Enquiry.create({
+          referenceId,
+          ...input,
+          status: 'new',
+          emailNotificationSent: false,
+        });
+      } catch (dbError) {
+        console.error(`[Enquiry] MongoDB save failed for ${referenceId}:`, dbError?.name, dbError?.message || dbError);
+        return sendError(
+          res,
+          500,
+          'We could not save your enquiry right now. Please try again.',
+          undefined,
+          'DATABASE_ERROR'
+        );
+      }
+      if (!saved || !saved._id || !saved.referenceId) {
+        console.error(`[Enquiry] MongoDB save verification failed for ${referenceId}.`);
+        return sendError(
+          res,
+          500,
+          'We could not verify that your enquiry was saved. Please try again.',
+          undefined,
+          'DATABASE_ERROR'
+        );
+      }
+      storage = 'mongodb';
+    } else {
+      try {
+        saved = addFallbackEnquiry({
+          referenceId,
+          ...input,
+          status: 'new',
+          emailNotificationSent: false,
+          createdDate: now.toISOString(),
+          updatedDate: now.toISOString(),
+        });
+      } catch (storeError) {
+        console.error(`[Enquiry] Local storage save failed for ${referenceId}:`, storeError?.message || storeError);
+        return sendError(
+          res,
+          500,
+          'We could not save your enquiry right now. Please try again.',
+          undefined,
+          'DATABASE_ERROR'
+        );
+      }
+      if (!saved || !saved.referenceId) {
+        return sendError(
+          res,
+          500,
+          'We could not verify that your enquiry was saved. Please try again.',
+          undefined,
+          'DATABASE_ERROR'
+        );
+      }
+    }
+
+    // Attempt email delivery strictly AFTER verified persistence; email failure must never hide a saved enquiry
+    let emailResult = {
+      configured: false,
+      notificationSent: false,
+      confirmationSent: false,
+      reason: 'Email delivery status unavailable.',
+    };
+    try {
+      emailResult = await sendEnquiryEmails(saved);
+    } catch (emailError) {
+      console.error(
+        `[Email] Unexpected enquiry email error for ${referenceId}:`,
+        emailError?.message || emailError
+      );
+      emailResult = {
+        configured: true,
+        notificationSent: false,
+        confirmationSent: false,
+        reason: 'Email notification could not be sent.',
+      };
+    }
+
+    if (emailResult.notificationSent) {
+      try {
+        if (storage === 'mongodb' && isMongoReady()) {
+          await Enquiry.updateOne({ referenceId }, { $set: { emailNotificationSent: true } });
+        } else {
+          updateFallbackEnquiryEmailStatus(referenceId, true);
+        }
+        saved.emailNotificationSent = true;
+      } catch (flagError) {
+        console.error(
+          `[Enquiry] Failed to update emailNotificationSent flag for ${referenceId}:`,
+          flagError?.message || flagError
+        );
+      }
+    }
+
+    return sendSuccess(res, 201, {
+      message: 'Thank you for your enquiry! Our team will contact you soon.',
+      storage,
+      saved: true,
+      emailStatus: emailResult,
+      enquiry: formatEnquiryForClient(saved),
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export async function getEnquiriesAdmin(_req, res, next) {
+  try {
+    const rawItems = isMongoReady()
+      ? await Enquiry.find({}).sort({ createdDate: -1 }).limit(500).lean()
+      : listFallbackEnquiries();
+
+    const items = rawItems.map(formatEnquiryForClient);
+    const stats = {
+      total: items.length,
+      newCount: items.filter((i) => i.status === 'new').length,
+      contactedCount: items.filter((i) => i.status === 'contacted').length,
+      quotedCount: items.filter((i) => i.status === 'quoted').length,
+      closedCount: items.filter((i) => i.status === 'closed').length,
+    };
+
+    return sendSuccess(res, 200, {
+      storage: isMongoReady() ? 'mongodb' : 'local-fallback',
+      stats,
+      items,
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export async function changeEnquiryStatus(req, res, next) {
+  try {
+    const id = String(req.params.id || '').trim();
+    const status = typeof req.body?.status === 'string' ? req.body.status.trim() : '';
+
+    if (!isValidReferenceId(id) || !ALLOWED_ENQUIRY_STATUSES.has(status)) {
+      return sendError(res, 400, 'Invalid enquiry ID or status value.');
+    }
+
+    let updated;
+    if (isMongoReady()) {
+      updated = await Enquiry.findOneAndUpdate(
+        { referenceId: id },
+        { $set: { status } },
+        { new: true }
+      ).lean();
+    } else {
+      updated = updateFallbackEnquiryStatus(id, status);
+    }
+
+    if (!updated) {
+      return sendError(res, 404, 'Enquiry not found.');
+    }
+
+    return sendSuccess(res, 200, { enquiry: formatEnquiryForClient(updated) });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export async function removeEnquiry(req, res, next) {
+  try {
+    const id = String(req.params.id || '').trim();
+    if (!isValidReferenceId(id)) {
+      return sendError(res, 400, 'Invalid enquiry ID.');
+    }
+
+    let deleted = false;
+    if (isMongoReady()) {
+      const result = await Enquiry.deleteOne({ referenceId: id });
+      deleted = result.deletedCount > 0;
+    } else {
+      deleted = deleteFallbackEnquiry(id);
+    }
+
+    if (!deleted) {
+      return sendError(res, 404, 'Enquiry not found.');
+    }
+
+    return sendSuccess(res, 200, { id });
+  } catch (error) {
+    return next(error);
+  }
+}

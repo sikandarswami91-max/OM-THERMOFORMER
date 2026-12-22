@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — OM THERMOFORMER</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="55dd55f61a0aab2b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0369A1',
+        'on-accent': '#FFFFFF',
+        'accent-bright': '#0EA5E9',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#0B2545',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#193151',
+        'light-on-primary-container': '#D5E3FF',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#004B73',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCE5FF',
+        'light-on-tertiary-container': '#001D31',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1E293B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F6F9',
+        'light-surface-container': '#EBF0F5',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#1E293B',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B2545',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93CCFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B1C7F0',
+        'dark-on-primary': '#0B2545',
+        'dark-primary-container': '#193151',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0039B5',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#004B73',
+        'dark-on-tertiary-container': '#CCE5FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#1D2B3D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0B2545',
+        'dark-inverse-primary': '#0B2545',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '280ms',
+        'section-enter': '450ms',
+        'drawer-slide': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'section-enter': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'section-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Announcement Bar -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-2 flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm">
+        <p class="text-light-on-primary-container">Industrial Thermoforming Machinery, Packaging Products &amp; Sheet Raw Materials — Ballabgarh, Faridabad</p>
+        <div class="flex items-center gap-gutter-md">
+          <a href="tel:9198431459" class="inline-flex items-center gap-1.5 text-light-on-primary hover:text-accent-bright tabular-nums">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+            <span>+91 9198431459</span>
+          </a>
+          <a href="mailto:sikandarswami91@gmail.com" class="hidden sm:inline-flex items-center gap-1.5 text-light-on-primary hover:text-accent-bright">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+            <span>sikandarswami91@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant shadow-sm">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md font-extrabold">OT</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md font-extrabold text-light-primary leading-tight">OM THERMOFORMER</span>
+            <span class="text-label-sm text-light-on-surface-variant leading-none">Machinery &amp; Packaging</span>
+          </div>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-4">
+          <a href="../home/Home.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">Home</a>
+          <a href="../about-us/AboutUs.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">About Us</a>
+          <a href="../products/ProductsCatalogue.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">Products</a>
+          <a href="../machinery/Machinery.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">Machinery</a>
+          <a href="../raw-materials/RawMaterials.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">Raw Materials</a>
+          <a href="../packaging-solutions/PackagingSolutions.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">Packaging Solutions</a>
+          <a href="../infrastructure/Infrastructure.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">Infrastructure</a>
+          <a href="../gallery/Gallery.html" aria-current="page" class="text-label-lg text-accent font-semibold border-b-2 border-accent py-1">Gallery</a>
+          <a href="../contact-us/ContactUs.html" class="text-label-lg text-light-on-surface hover:text-accent py-1">Contact Us</a>
+        </nav>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../contact-us/ContactUs.html#enquiry-form" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Enquiry Now</a>
+          <button type="button" id="mobile-menu-open" aria-label="Open navigation menu" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline-variant bg-light-surface text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <dialog id="mobile-nav-drawer" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-full max-h-screen w-full max-w-xs bg-light-surface border-l border-light-outline-variant p-0 shadow-xl backdrop:bg-light-scrim/60">
+      <div class="flex flex-col min-h-screen">
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+          <span id="mobile-drawer-title" class="font-headline text-title-md font-extrabold text-light-primary">OM THERMOFORMER</span>
+          <button type="button" id="mobile-menu-close" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <nav aria-label="Mobile navigation" class="flex-1 p-gutter-lg flex flex-col gap-gutter-xs">
+          <a href="../home/Home.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Home</a>
+          <a href="../about-us/AboutUs.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">About Us</a>
+          <a href="../products/ProductsCatalogue.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Products</a>
+          <a href="../machinery/Machinery.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Machinery</a>
+          <a href="../raw-materials/RawMaterials.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Raw Materials</a>
+          <a href="../packaging-solutions/PackagingSolutions.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Packaging Solutions</a>
+          <a href="../infrastructure/Infrastructure.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Infrastructure</a>
+          <a href="../gallery/Gallery.html" class="px-3 py-2.5 rounded-sm bg-light-surface-container-low text-accent font-label text-label-lg">Gallery</a>
+          <a href="../video-showcase/VideoShowcase.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Video Showcase</a>
+          <a href="../contact-us/ContactUs.html" class="px-3 py-2.5 rounded-sm text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">Contact Us</a>
+        </nav>
+      </div>
+    </dialog>
+
+    <main class="flex-1">
+      <section class="bg-light-primary text-light-on-primary py-14 border-b border-light-primary-container">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-accent-bright uppercase tracking-wider" data-design-text-token="label-md">Visual Archive</span>
+          <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-primary" data-design-text-token="display-md">Industrial &amp; Product Gallery</h1>
+          <p class="text-body-lg text-light-on-primary-container max-w-2xl" data-design-text-token="body-lg">
+            Filter by machinery, formed products, packaging applications, or industrial reference visuals. Click any image to open the lightbox.
+          </p>
+        </div>
+      </section>
+
+      <!-- Category Filter Tabs -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant py-gutter-lg">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin flex flex-wrap gap-gutter-sm" role="tablist" aria-label="Gallery categories">
+          <button type="button" role="tab" aria-selected="true" data-gallery-filter="all" class="gallery-tab px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">All Images</button>
+          <button type="button" role="tab" aria-selected="false" data-gallery-filter="machinery" class="gallery-tab px-gutter-md py-2 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:border-accent font-label text-label-lg">Machinery Images</button>
+          <button type="button" role="tab" aria-selected="false" data-gallery-filter="products" class="gallery-tab px-gutter-md py-2 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:border-accent font-label text-label-lg">Products Images</button>
+          <button type="button" role="tab" aria-selected="false" data-gallery-filter="packaging" class="gallery-tab px-gutter-md py-2 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:border-accent font-label text-label-lg">Packaging Images</button>
+          <button type="button" role="tab" aria-selected="false" data-gallery-filter="reference" class="gallery-tab px-gutter-md py-2 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:border-accent font-label text-label-lg">Industrial Reference Images</button>
+        </div>
+      </section>
+
+      <!-- Gallery Grid -->
+      <section class="py-section-sm lg:py-section bg-light-surface">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+
+          <button type="button" data-gallery-cat="machinery" data-lightbox-src="../../images/mach_vacuum_forming.jpg" data-lightbox-title="Vacuum Forming Machine" data-lightbox-cat="Machinery Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBulu5zqFdFPBkKyOxRMJ0GHSpXWAH9JxZBW9wgVv8hcI-6zVf3cQ_jZdS54SFa_k7uSQmBxOkftm5aXPK6G7QAAiBD2-XN8V2_cRpvZniwy6Kxgr0r4J9NZndDoanEzaO-1WDm7NPnx_6dwR4O-YzEnFhRUq2ILGN5K7o8o0H-svWmvLRgopOaJlHG13r3ehvH1AUApZVlHvRfzXessso9bjkStLBLVxKqyJyK51ObgLuCz2kiVOC0l7H6iME" alt="Vacuum Forming Machine" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="a5edb4724cc4fd07===../../images/mach_vacuum_forming.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Machinery</span>
+                <span class="font-headline text-title-md text-light-primary">Vacuum Forming Machine</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="machinery" data-lightbox-src="../../images/mach_hydraulic_cutting.jpg" data-lightbox-title="Hydraulic Cutting Machine" data-lightbox-cat="Machinery Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC418mcf6wLacRnxVZiPRxSWjtJhBKECp00g6wF97iKq8wfZTyDXyWVLg-ufwHk8TLQnngp_YaKfmKa9zNnym9cqWg4t52dqGvB8crxMe5L3nV9yPTwyP0xR-7n9VBKTcH7QUDcuH9-OYqlvIeKTdZwtu8Da4Old4fR_YKN2FUAxX9d59hscmC-swYInRlP_87VeqKoFI-ov4_rxRylcLArXAt94kbAvRUCrv_PPoLEQXMswDrmuDAu7V_rmc-fNlM" alt="Hydraulic Cutting Machine" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="cbfbf23185f3148c===../../images/mach_hydraulic_cutting.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Machinery</span>
+                <span class="font-headline text-title-md text-light-primary">Hydraulic Cutting Machine</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="products" data-lightbox-src="../../images/prod_pvc_trays.jpg" data-lightbox-title="Rigid PVC Trays" data-lightbox-cat="Products Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHQpFrJkJ53HazCVKSJgNUGWqHIxfr5j1YAM_8aXXXt07zMovvMyBwuk74EJcnVd4_guwLx7Df3h63LWkurrDzvq-G6C-_2JdZumgwU6wLwSr8cvE7fRMmlT0KWvOw1rMZvg6sn8hf-QQ9MZ2l_1MwMzmRy3SjO_EdgJcJ4mvflR0Nf1MC1QUlzREiM_G5-i-JUUocsW0QQYqsb_Vfn4KBpMSDE9OZ4YpX7Nbz433SfhT_3XHlx6B5" alt="Rigid PVC Trays" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="8bf5175b205e4370===../../images/prod_pvc_trays.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Products</span>
+                <span class="font-headline text-title-md text-light-primary">Rigid PVC Trays</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="products" data-lightbox-src="../../images/prod_pet_trays.jpg" data-lightbox-title="Clear PET Trays" data-lightbox-cat="Products Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCC_h8ay6WkxrJ-I_puaBQ3qKmd-Gj4D9YHhFipcJvFdAiFn-BYGb5kgsawH2LzAoW13uxbF-WcpDtUyfA7F3jpOGUQ88iF2Mw-eighf7laGtKZwg4OG_BTTGtSnu30B8aQez9BnOW5BMYyfL9_LMozi_ysPSW1JO8O3GhEKyORfhj-xwZPSej8iuxbaSGK3jHMGSgmuRwUw5Ij7L4B3BaoDA4r5CaPFcQUSyoo28OJEZOW-UJV3Gw0" alt="Clear PET Trays" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="2a3248960e158e93===../../images/prod_pet_trays.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Products</span>
+                <span class="font-headline text-title-md text-light-primary">Clear PET Trays</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="packaging" data-lightbox-src="../../images/prod_blister_packaging.jpg" data-lightbox-title="Blister Packaging Clamshells" data-lightbox-cat="Packaging Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAd-3fizPaT6N9JO495KY-Ugtv5isAIj8cEN0tKNl05SnA3Sc_UwnGXKCs7ekSCSi_avIlvDZjfE9B99OBpe9evUVktNbZ_XvI0NcCxD_EJj60_MHBUCts5nE34zDzQLY02dDwO9pD5fE3wte4o8kCqN5odWdVSW-U4wUjrvJdEtRlNncxTZ1R-_PTQMIhm4tltcZ4WWXhm9KhULyXK2-walyZHu_ySGDKn1Up4kqE5CBuDuA5kqAtmHwGjTwSaLg" alt="Blister Packaging Clamshells" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="689f65ef7bac5528===../../images/prod_blister_packaging.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Packaging</span>
+                <span class="font-headline text-title-md text-light-primary">Blister Packaging Clamshells</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="packaging" data-lightbox-src="../../images/prod_food_trays.jpg" data-lightbox-title="Food Packaging Trays" data-lightbox-cat="Packaging Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSTLNRek_4wryRsiushYjlftKsA06lichcdXYSRIQXvcayrH5S7cM1vl6icanz8eFRUpjUTt7xS_zCvw_IUiQ0ikntSxdgvwK1YkkB0r09XFeH3bOJ-KzBAtjwDkSV5dxbOL3fxUoyLcRfuHTYAyW9lQ19mDNcgos7_GCm0D-4mJxV6ZQohHBOeyECCfH2hmMhnc0bu5LzD_UX27n1XhBdOdGDAMGUKxRZeXink5LbmgNDqMWhB7by" alt="Food Packaging Trays" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="33deacc19607d667===../../images/prod_food_trays.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Packaging</span>
+                <span class="font-headline text-title-md text-light-primary">Food Packaging Trays</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="reference" data-lightbox-src="../../images/infra_machinery_area.jpg" data-lightbox-title="Machinery Bay (Reference Visual)" data-lightbox-cat="Industrial Reference Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOiYeDKmBadZT6-hZwuow1ccUE3eAOYYLUGhf8K-plBDSX62S1ek_o-wOk5ndAQovmsUUq-VrKp3gLP2_F4cX9JnloZrDnNTWXHmFmcBFZ7PiNOqBfmDUtgnBUQbjU1el1ZHkuTo3Q-neZek9FHeIbr0Qq48Ta_2ePeidtAZeO1vDeUan2DFvzKlLzx2GgOMCxu5vKrc2tboKalkcULv2mExJGGGhuSDn1AftXQpyAYDNEjGtIM-iQBDvwxHq2" alt="Machinery Bay Reference Visual" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="980388be1634db5c===../../images/infra_machinery_area.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Reference</span>
+                <span class="font-headline text-title-md text-light-primary">Machinery Bay (Reference)</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="reference" data-lightbox-src="../../images/infra_quality_inspection.jpg" data-lightbox-title="Quality Inspection Bench (Reference Visual)" data-lightbox-cat="Industrial Reference Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtTNmuxr8-zuzUerm1gcAFgOLQulqASML3dXva-i2pU_H-TxTEY1EmL8uG9W4xK-fbviZQ6X7WqbAdIeWl31DL9nPNpXurufY189rddtjZ3hoZaVA5BObPXtGMyd1R0yXue3RuzfsVdsli0Xy3ppg3FurEdjNNn4TGbu-41ECVKLiAyYd519JmJrGMDIdm0qC_6m5uFPJiFvuRFoKMbBoEqkfA3cfu1kZA7RulV40H9If4xjwwUfkVX7Ys4J3HkLd1kw" alt="Quality Inspection Bench Reference Visual" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="562ef22e6ed285f2===../../images/infra_quality_inspection.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Reference</span>
+                <span class="font-headline text-title-md text-light-primary">Quality Inspection (Reference)</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+          <button type="button" data-gallery-cat="reference" data-lightbox-src="../../images/infra_material_handling.jpg" data-lightbox-title="Material Handling Zone (Reference Visual)" data-lightbox-cat="Industrial Reference Images" class="gallery-item group text-left border border-light-outline-variant rounded-md overflow-hidden bg-light-surface hover:border-accent transition-colors duration-card-hover">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_CvLcL_UoRmWFT4lZGFqR5Nyo1n8iRxlT7Ry0ysql-1tdPERjCry8b3Wm0_MZKdOcaDtkkgghRTMWJxuCcqd6NA0VrWswMhhgdp9xRH7YyCAkC1HLgEqIHDLryGUPpUP1vDoMndNhU5u28hr2XkvCcQ_NJUIDHeGZe1Qzfvwg-RumAdk2IVtqOmzG2TzSRLzv9r2JDGFzLUOc55DFtncIrqKyl3pG9GiXSAo17aWWY_3PDy2TULW8yOYb9mlB-38v" alt="Material Handling Zone Reference Visual" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-card-hover" data-stitch-original-src="7e53a3a9b7a0a002===../../images/infra_material_handling.jpg">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-sm text-accent uppercase">Reference</span>
+                <span class="font-headline text-title-md text-light-primary">Material Handling (Reference)</span>
+              </div>
+              <span class="material-symbols-outlined text-light-outline group-hover:text-accent" aria-hidden="true">zoom_in</span>
+            </div>
+          </button>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <dialog id="gallery-lightbox" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="lightbox-title" class="rounded-md border border-light-outline-variant bg-light-surface p-0 max-w-3xl w-full shadow-2xl backdrop:bg-light-scrim/75">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+        <div>
+          <span id="lightbox-cat" class="font-label text-label-sm text-accent uppercase">Category</span>
+          <h2 id="lightbox-title" class="font-headline text-title-lg text-light-primary">Image Preview</h2>
+        </div>
+        <button type="button" id="lightbox-close" aria-label="Close lightbox" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="p-gutter-md bg-light-surface-container-low">
+        <img id="lightbox-img" src alt class="w-full max-h-[70vh] object-contain rounded-sm">
+      </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-section-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-sm bg-accent text-on-accent flex items-center justify-center font-headline text-title-md font-extrabold">OT</span>
+            <span class="font-headline text-title-lg font-extrabold text-light-on-primary">OM THERMOFORMER</span>
+          </div>
+          <p class="text-body-sm text-light-on-primary-container max-w-sm">Industrial manufacturing partner for thermoforming machinery, custom plastic packaging products, and thermoplastic sheets &amp; rolls.</p>
+        </div>
+        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-light-on-primary uppercase tracking-wider">Company</h3>
+          <a href="../home/Home.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Home</a>
+          <a href="../about-us/AboutUs.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">About Us</a>
+          <a href="../infrastructure/Infrastructure.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Infrastructure</a>
+          <a href="../gallery/Gallery.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Gallery</a>
+          <a href="../video-showcase/VideoShowcase.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Video Showcase</a>
+        </div>
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-light-on-primary uppercase tracking-wider">Offerings</h3>
+          <a href="../products/ProductsCatalogue.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Product Catalogue</a>
+          <a href="../machinery/Machinery.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Thermoforming Machinery</a>
+          <a href="../raw-materials/RawMaterials.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Raw Materials (PVC, PET, APET, HIPS)</a>
+          <a href="../packaging-solutions/PackagingSolutions.html" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">Packaging Solutions</a>
+        </div>
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-light-on-primary uppercase tracking-wider">Contact</h3>
+          <p class="text-body-sm text-light-on-primary-container">Vishwajeet Singh</p>
+          <a href="tel:9198431459" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary tabular-nums">+91 9198431459</a>
+          <a href="mailto:sikandarswami91@gmail.com" class="text-body-sm text-light-on-primary-container hover:text-light-on-primary">sikandarswami91@gmail.com</a>
+          <p class="text-body-sm text-light-on-primary-container">Plot No. 123, Sanjaypur Colony, Near Pawan Hospital, Ballabgarh, Faridabad, Haryana.</p>
+        </div>
+      </div>
+      <div class="border-t border-light-primary-container">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm text-light-on-primary-container">
+          <span>© 2026 OM THERMOFORMER. All rights reserved.</span>
+          <a href="../contact-us/ContactUs.html#enquiry-form" class="text-accent-bright hover:underline">Send Business Enquiry</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (openBtn && closeBtn && drawer) {
+        openBtn.addEventListener('click', () => drawer.showModal());
+        closeBtn.addEventListener('click', () => drawer.close());
+        drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.close(); });
+      }
+
+      const tabs = document.querySelectorAll('.gallery-tab');
+      const items = document.querySelectorAll('.gallery-item');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const f = tab.getAttribute('data-gallery-filter');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'gallery-tab px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg'
+              : 'gallery-tab px-gutter-md py-2 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant hover:border-accent font-label text-label-lg';
+          });
+          items.forEach((item) => {
+            item.hidden = !(f === 'all' || item.getAttribute('data-gallery-cat') === f);
+          });
+        });
+      });
+
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lbClose = document.getElementById('lightbox-close');
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          document.getElementById('lightbox-title').textContent = item.getAttribute('data-lightbox-title');
+          document.getElementById('lightbox-cat').textContent = item.getAttribute('data-lightbox-cat');
+          const img = document.getElementById('lightbox-img');
+          img.src = item.getAttribute('data-lightbox-src');
+          img.alt = item.getAttribute('data-lightbox-title');
+          lightbox.showModal();
+        });
+      });
+      if (lbClose) lbClose.addEventListener('click', () => lightbox.close());
+      if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+    })();
+  </script>
+
+
+</body></html>

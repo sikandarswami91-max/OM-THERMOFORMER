@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+# Sitemap URL is automatically injected at build time when VITE_SITE_URL is configured.
