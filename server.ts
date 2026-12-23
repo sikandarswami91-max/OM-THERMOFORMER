@@ -1,15 +1,15 @@
-import dotenv from 'dotenv';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApiApp } from './backend/src/app.js';
 import { connectDatabase } from './backend/src/config/db.js';
+import { loadEnvironment } from './backend/src/config/env.js';
 import { errorHandler, notFoundApiHandler } from './backend/src/middleware/errorHandler.js';
 
-dotenv.config();
-// Also load backend/.env if present for seamless local configuration
-dotenv.config({ path: path.resolve(process.cwd(), 'backend/.env') });
+// Load environment (root .env then backend/.env). Platform-injected variables
+// (e.g. Render) always take precedence; secret values are never logged.
+loadEnvironment();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
