@@ -50,7 +50,7 @@ function createApiCorsMiddleware(allowedOrigins) {
     const allowOptions = {
       origin: clean,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'],
       credentials: false,
       maxAge: 600,
     };

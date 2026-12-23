@@ -1,10 +1,11 @@
 import { isMongoReady } from '../config/db.js';
 import { Enquiry } from '../models/Enquiry.js';
 import { ALLOWED_ENQUIRY_STATUSES, isValidReferenceId } from '../middleware/validate.js';
-import { sendEnquiryEmails } from '../services/emailService.js';
+import { isEmailServiceConfigured, sendEnquiryEmails } from '../services/emailService.js';
 import {
   addFallbackEnquiry,
   deleteFallbackEnquiry,
+  findFallbackEnquiryByIdempotencyKey,
   generateReferenceId,
   listFallbackEnquiries,
   updateFallbackEnquiryEmailStatus,
@@ -51,12 +52,14 @@ function formatEnquiryForClient(doc) {
 export async function createEnquiry(req, res, next) {
   try {
     const input = req.validatedEnquiry;
+    const idempotencyKey = input.idempotencyKey || '';
     const referenceId = generateReferenceId('OT');
     const now = new Date();
     const mongoConfigured = Boolean((process.env.MONGO_URI || '').trim());
 
     let saved;
     let storage = 'local-fallback';
+    let isDuplicate = false;
 
     if (mongoConfigured) {
       if (!isMongoReady()) {
@@ -69,6 +72,33 @@ export async function createEnquiry(req, res, next) {
           'DATABASE_ERROR'
         );
       }
+      storage = 'mongodb';
+
+      // Idempotency check: return existing enquiry if the same submission key is retried
+      if (idempotencyKey) {
+        try {
+          const existing = await Enquiry.findOne({ idempotencyKey }).lean();
+          if (existing) {
+            console.log(`[Enquiry] Duplicate submission prevented via idempotency key; returning ${existing.referenceId}.`);
+            return sendSuccess(res, 200, {
+              message: 'Thank you for your enquiry! Our team will contact you soon.',
+              storage,
+              saved: true,
+              duplicate: true,
+              emailStatus: {
+                configured: isEmailServiceConfigured(),
+                notificationSent: Boolean(existing.emailNotificationSent),
+                confirmationSent: false,
+                status: existing.emailNotificationSent ? 'sent' : 'queued',
+              },
+              enquiry: formatEnquiryForClient(existing),
+            });
+          }
+        } catch (lookupError) {
+          console.warn('[Enquiry] Idempotency lookup warning:', lookupError?.message || lookupError);
+        }
+      }
+
       try {
         saved = await Enquiry.create({
           referenceId,
@@ -77,16 +107,26 @@ export async function createEnquiry(req, res, next) {
           emailNotificationSent: false,
         });
       } catch (dbError) {
-        console.error(`[Enquiry] MongoDB save failed for ${referenceId}:`, dbError?.name, dbError?.message || dbError);
-        return sendError(
-          res,
-          500,
-          'We could not save your enquiry right now. Please try again.',
-          undefined,
-          'DATABASE_ERROR'
-        );
+        // Handle concurrent duplicate-key race cleanly
+        if (dbError?.code === 11000 && idempotencyKey) {
+          const existing = await Enquiry.findOne({ idempotencyKey }).lean();
+          if (existing) {
+            saved = existing;
+            isDuplicate = true;
+          }
+        }
+        if (!saved) {
+          console.error(`[Enquiry] MongoDB save failed for ${referenceId}:`, dbError?.name, dbError?.message || dbError);
+          return sendError(
+            res,
+            500,
+            'We could not save your enquiry right now. Please try again.',
+            undefined,
+            'DATABASE_ERROR'
+          );
+        }
       }
-      if (!saved || !saved._id || !saved.referenceId) {
+      if (!saved || !saved.referenceId) {
         console.error(`[Enquiry] MongoDB save verification failed for ${referenceId}.`);
         return sendError(
           res,
@@ -96,8 +136,25 @@ export async function createEnquiry(req, res, next) {
           'DATABASE_ERROR'
         );
       }
-      storage = 'mongodb';
     } else {
+      if (idempotencyKey) {
+        const existing = findFallbackEnquiryByIdempotencyKey(idempotencyKey);
+        if (existing) {
+          return sendSuccess(res, 200, {
+            message: 'Thank you for your enquiry! Our team will contact you soon.',
+            storage,
+            saved: true,
+            duplicate: true,
+            emailStatus: {
+              configured: isEmailServiceConfigured(),
+              notificationSent: Boolean(existing.emailNotificationSent),
+              confirmationSent: false,
+              status: existing.emailNotificationSent ? 'sent' : 'queued',
+            },
+            enquiry: formatEnquiryForClient(existing),
+          });
+        }
+      }
       try {
         saved = addFallbackEnquiry({
           referenceId,
@@ -128,49 +185,65 @@ export async function createEnquiry(req, res, next) {
       }
     }
 
-    // Attempt email delivery strictly AFTER verified persistence; email failure must never hide a saved enquiry
-    let emailResult = {
-      configured: false,
-      notificationSent: false,
-      confirmationSent: false,
-      reason: 'Email delivery status unavailable.',
-    };
-    try {
-      emailResult = await sendEnquiryEmails(saved);
-    } catch (emailError) {
-      console.error(
-        `[Email] Unexpected enquiry email error for ${referenceId}:`,
-        emailError?.message || emailError
-      );
-      emailResult = {
-        configured: true,
-        notificationSent: false,
-        confirmationSent: false,
-        reason: 'Email notification could not be sent.',
-      };
-    }
+    const emailConfigured = isEmailServiceConfigured();
+    const effectiveReferenceId = saved.referenceId || referenceId;
 
-    if (emailResult.notificationSent) {
-      try {
-        if (storage === 'mongodb' && isMongoReady()) {
-          await Enquiry.updateOne({ referenceId }, { $set: { emailNotificationSent: true } });
-        } else {
-          updateFallbackEnquiryEmailStatus(referenceId, true);
+    // Return HTTP response immediately after verified persistence so email latency
+    // never blocks the frontend or causes REQUEST_TIMED_OUT.
+    if (!isDuplicate && emailConfigured) {
+      const savedSnapshot = saved.toObject ? saved.toObject() : { ...saved };
+      setImmediate(async () => {
+        try {
+          const emailResult = await sendEnquiryEmails(savedSnapshot);
+          if (emailResult.notificationSent) {
+            try {
+              if (storage === 'mongodb' && isMongoReady()) {
+                await Enquiry.updateOne(
+                  { referenceId: effectiveReferenceId },
+                  { $set: { emailNotificationSent: true } }
+                );
+              } else {
+                updateFallbackEnquiryEmailStatus(effectiveReferenceId, true);
+              }
+            } catch (flagError) {
+              console.error(
+                `[Enquiry] Failed to update emailNotificationSent flag for ${effectiveReferenceId}:`,
+                flagError?.message || flagError
+              );
+            }
+          }
+        } catch (emailError) {
+          console.error(
+            `[Email] Background enquiry email error for ${effectiveReferenceId}:`,
+            emailError?.message || emailError
+          );
         }
-        saved.emailNotificationSent = true;
-      } catch (flagError) {
-        console.error(
-          `[Enquiry] Failed to update emailNotificationSent flag for ${referenceId}:`,
-          flagError?.message || flagError
-        );
-      }
+      });
+    } else if (!isDuplicate && !emailConfigured) {
+      console.warn(
+        `[Email] Skipped background email for ${effectiveReferenceId}: email service is not configured.`
+      );
     }
 
-    return sendSuccess(res, 201, {
+    return sendSuccess(res, isDuplicate ? 200 : 201, {
       message: 'Thank you for your enquiry! Our team will contact you soon.',
       storage,
       saved: true,
-      emailStatus: emailResult,
+      ...(isDuplicate ? { duplicate: true } : {}),
+      emailStatus: {
+        configured: emailConfigured,
+        queued: !isDuplicate && emailConfigured,
+        notificationSent: Boolean(saved.emailNotificationSent),
+        confirmationSent: false,
+        status: saved.emailNotificationSent
+          ? 'sent'
+          : emailConfigured
+          ? 'queued'
+          : 'not_configured',
+        ...(!emailConfigured
+          ? { reason: 'Email notifications are not configured on the server.' }
+          : {}),
+      },
       enquiry: formatEnquiryForClient(saved),
     });
   } catch (error) {

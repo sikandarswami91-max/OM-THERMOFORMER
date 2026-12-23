@@ -23,6 +23,13 @@ function inferEnquiryTypeFromCategory(category) {
   return 'General Enquiry';
 }
 
+function extractIdempotencyKey(req, body) {
+  const headerVal = typeof req.header === 'function' ? req.header('Idempotency-Key') : '';
+  const raw = headerVal || (typeof body?.idempotencyKey === 'string' ? body.idempotencyKey : '');
+  const cleaned = cleanText(raw, 128).replace(/[^a-zA-Z0-9_-]/g, '');
+  return cleaned.length >= 8 ? cleaned : '';
+}
+
 export function validateEnquiryBody(req, res, next) {
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
   const customerName = cleanText(body.customerName ?? body.fullName, 120);
@@ -102,6 +109,8 @@ export function validateEnquiryBody(req, res, next) {
     return sendError(res, 400, 'Please check the highlighted fields.', errors, 'VALIDATION_ERROR');
   }
 
+  const idempotencyKey = extractIdempotencyKey(req, body);
+
   req.validatedEnquiry = {
     customerName,
     companyName,
@@ -114,6 +123,7 @@ export function validateEnquiryBody(req, res, next) {
     productName,
     quantity,
     message,
+    ...(idempotencyKey ? { idempotencyKey } : {}),
   };
   return next();
 }
@@ -146,6 +156,8 @@ export function validateContactBody(req, res, next) {
     return sendError(res, 400, 'Please check the highlighted fields.', errors, 'VALIDATION_ERROR');
   }
 
+  const idempotencyKey = extractIdempotencyKey(req, body);
+
   req.validatedContact = {
     name,
     companyName,
@@ -153,6 +165,7 @@ export function validateContactBody(req, res, next) {
     email,
     subject,
     message,
+    ...(idempotencyKey ? { idempotencyKey } : {}),
   };
   return next();
 }

@@ -85,6 +85,13 @@ const enquirySchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    idempotencyKey: {
+      type: String,
+      trim: true,
+      maxlength: 128,
+      unique: true,
+      sparse: true,
+    },
   },
   {
     timestamps: { createdAt: 'createdDate', updatedAt: 'updatedDate' },

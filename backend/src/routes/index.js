@@ -3,8 +3,7 @@ import { getCompanyConfig } from '../config/company.js';
 import { getDatabaseStatus } from '../config/db.js';
 import { VERIFIED_MACHINES, VERIFIED_PRODUCTS } from '../utils/catalogData.js';
 import { sendSuccess } from '../utils/apiResponse.js';
-import { isEmailServiceConfigured } from '../services/emailService.js';
-import { getEmailEnvPresence } from '../config/env.js';
+import { getEmailDiagnostics, isEmailServiceConfigured } from '../services/emailService.js';
 import { adminRoutes } from './adminRoutes.js';
 import { contactRoutes } from './contactRoutes.js';
 import { enquiryRoutes } from './enquiryRoutes.js';
@@ -29,10 +28,7 @@ apiRoutes.get('/config-check', (_req, res) => {
     status: 'ok',
     service: 'om-thermoformer-backend',
     database: getDatabaseStatus(),
-    email: {
-      configured: isEmailServiceConfigured(),
-      presence: getEmailEnvPresence(),
-    },
+    email: getEmailDiagnostics(),
     timestamp: new Date().toISOString(),
   });
 });

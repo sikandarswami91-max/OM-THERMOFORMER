@@ -98,7 +98,19 @@ export function EnquiryForm({
   const [successNotice, setSuccessNotice] = useState<FormSuccessState | null>(null);
   const [errorNotice, setErrorNotice] = useState<FormErrorState | null>(null);
   const inFlightRef = useRef(false);
+  const idempotencyKeyRef = useRef<string>('');
   const statusAnchorRef = useRef<HTMLDivElement | null>(null);
+
+  const getOrCreateIdempotencyKey = useCallback(() => {
+    if (!idempotencyKeyRef.current) {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        idempotencyKeyRef.current = crypto.randomUUID();
+      } else {
+        idempotencyKeyRef.current = `enq-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      }
+    }
+    return idempotencyKeyRef.current;
+  }, []);
 
   const submitting = formStatus === 'sending';
 
@@ -278,6 +290,7 @@ export function EnquiryForm({
             ? selectedMachinery
             : '',
         message: message.trim(),
+        idempotencyKey: getOrCreateIdempotencyKey(),
       });
 
       if (!result.ok) {
@@ -312,10 +325,12 @@ export function EnquiryForm({
         emailNotificationSent: result.emailStatus
           ? result.emailStatus.notificationSent
           : result.enquiry.emailNotificationSent,
+        emailStatus: result.emailStatus?.status,
         whatsappHref,
       });
 
-      // Reset fields strictly after confirmed backend save
+      // Reset fields and idempotency key strictly after confirmed backend save
+      idempotencyKeyRef.current = '';
       setFullName('');
       setCompanyName('');
       setMobile('');

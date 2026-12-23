@@ -58,6 +58,12 @@ export function addFallbackEnquiry(record) {
   return record;
 }
 
+export function findFallbackEnquiryByIdempotencyKey(idempotencyKey) {
+  if (!idempotencyKey) return null;
+  const items = readList('enquiries.json');
+  return items.find((i) => i.idempotencyKey && i.idempotencyKey === idempotencyKey) || null;
+}
+
 export function updateFallbackEnquiryStatus(referenceId, status) {
   const items = readList('enquiries.json');
   const idx = items.findIndex((i) => (i.referenceId || i.id) === referenceId);
@@ -92,6 +98,12 @@ export function addFallbackContact(record) {
   const items = readList('contacts.json');
   writeList('contacts.json', [record, ...items].slice(0, 500));
   return record;
+}
+
+export function findFallbackContactByIdempotencyKey(idempotencyKey) {
+  if (!idempotencyKey) return null;
+  const items = readList('contacts.json');
+  return items.find((i) => i.idempotencyKey && i.idempotencyKey === idempotencyKey) || null;
 }
 
 export function updateFallbackContactEmailStatus(referenceId, sent) {

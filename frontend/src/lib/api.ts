@@ -6,8 +6,10 @@ export type EnquiryStatus = 'new' | 'contacted' | 'quoted' | 'closed';
 
 export interface EmailDeliveryStatus {
   configured?: boolean;
+  queued?: boolean;
   notificationSent: boolean;
   confirmationSent: boolean;
+  status?: 'queued' | 'sent' | 'not_configured' | 'failed';
   reason?: string;
 }
 
@@ -51,6 +53,7 @@ export interface SubmitEnquiryPayload {
   product?: string;
   quantity?: string;
   message: string;
+  idempotencyKey?: string;
 }
 
 export interface SubmitContactPayload {
@@ -59,6 +62,7 @@ export interface SubmitContactPayload {
   mobile?: string;
   subject?: string;
   message: string;
+  idempotencyKey?: string;
 }
 
 export interface CatalogProduct {
@@ -144,7 +148,7 @@ export async function fetchMachineBySlug(slug: string): Promise<CatalogMachine |
   }
 }
 
-const SUBMISSION_TIMEOUT_MS = 15000;
+const SUBMISSION_TIMEOUT_MS = 25000;
 
 function classifySubmissionError(
   status: number,
@@ -226,9 +230,13 @@ export async function submitEnquiryToBackend(
   const timer = setTimeout(() => controller.abort(), SUBMISSION_TIMEOUT_MS);
 
   try {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (payload.idempotencyKey) {
+      headers['Idempotency-Key'] = payload.idempotencyKey;
+    }
     const res = await fetch(apiUrl('/api/enquiries'), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -259,8 +267,16 @@ export async function submitEnquiryToBackend(
       rawEmail && typeof rawEmail === 'object'
         ? {
             configured: typeof rawEmail.configured === 'boolean' ? rawEmail.configured : undefined,
+            queued: typeof rawEmail.queued === 'boolean' ? rawEmail.queued : undefined,
             notificationSent: Boolean(rawEmail.notificationSent),
             confirmationSent: Boolean(rawEmail.confirmationSent),
+            status:
+              rawEmail.status === 'queued' ||
+              rawEmail.status === 'sent' ||
+              rawEmail.status === 'not_configured' ||
+              rawEmail.status === 'failed'
+                ? rawEmail.status
+                : undefined,
             reason: typeof rawEmail.reason === 'string' ? rawEmail.reason : undefined,
           }
         : undefined;
@@ -306,9 +322,13 @@ export async function submitContactToBackend(
   const timer = setTimeout(() => controller.abort(), SUBMISSION_TIMEOUT_MS);
 
   try {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (payload.idempotencyKey) {
+      headers['Idempotency-Key'] = payload.idempotencyKey;
+    }
     const res = await fetch(apiUrl('/api/contact'), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -339,8 +359,16 @@ export async function submitContactToBackend(
       rawEmail && typeof rawEmail === 'object'
         ? {
             configured: typeof rawEmail.configured === 'boolean' ? rawEmail.configured : undefined,
+            queued: typeof rawEmail.queued === 'boolean' ? rawEmail.queued : undefined,
             notificationSent: Boolean(rawEmail.notificationSent),
             confirmationSent: Boolean(rawEmail.confirmationSent),
+            status:
+              rawEmail.status === 'queued' ||
+              rawEmail.status === 'sent' ||
+              rawEmail.status === 'not_configured' ||
+              rawEmail.status === 'failed'
+                ? rawEmail.status
+                : undefined,
             reason: typeof rawEmail.reason === 'string' ? rawEmail.reason : undefined,
           }
         : undefined;

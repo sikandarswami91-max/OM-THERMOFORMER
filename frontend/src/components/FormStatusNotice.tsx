@@ -14,6 +14,7 @@ export interface FormSuccessState {
   referenceId: string;
   headline: string;
   emailNotificationSent?: boolean;
+  emailStatus?: 'queued' | 'sent' | 'not_configured' | 'failed';
   whatsappHref?: string;
 }
 
@@ -91,8 +92,10 @@ export function FormStatusNotice({
                 <span className="font-mono font-semibold text-[#14532d]">
                   {success.referenceId}
                 </span>
-                {success.emailNotificationSent === false
-                  ? ' — Your enquiry has been safely received by our team. Email confirmation could not be sent right now, but our team can review your request directly.'
+                {success.emailStatus === 'queued'
+                  ? ' — Your enquiry details have been saved safely. Email notifications are being sent shortly.'
+                  : success.emailStatus === 'not_configured' || success.emailNotificationSent === false
+                  ? ' — Your enquiry has been safely received by our team. Our team can review your request directly.'
                   : ' — Your enquiry details have been saved safely.'}
               </p>
               {success.whatsappHref && (
