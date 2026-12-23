@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import { getCompanyConfig } from '../config/company.js';
 import { escapeHtml, isValidEmail } from '../utils/sanitize.js';
+import { getEmailEnvPresence } from '../config/env.js';
 
 function resolveFromEmail() {
   const explicitFrom = (process.env.EMAIL_FROM || '').trim();
@@ -56,8 +57,10 @@ const CATEGORY_LABELS = {
 export async function sendEnquiryEmails(enquiry) {
   const mailer = createTransporter();
   if (!mailer) {
+    const presence = getEmailEnvPresence();
     console.warn(
-      `[Email] Skipped owner notification for enquiry ${enquiry.referenceId}: EMAIL_USER/EMAIL_PASS/EMAIL_FROM not configured.`
+      `[Email] Skipped owner notification for enquiry ${enquiry.referenceId}: EMAIL_USER/EMAIL_PASS/EMAIL_FROM not configured ` +
+        `(presence: user=${presence.EMAIL_USER}, pass=${presence.EMAIL_PASS}, from=${presence.EMAIL_FROM}).`
     );
     return {
       configured: false,
@@ -163,8 +166,10 @@ export async function sendEnquiryEmails(enquiry) {
 export async function sendContactEmails(contact) {
   const mailer = createTransporter();
   if (!mailer) {
+    const presence = getEmailEnvPresence();
     console.warn(
-      `[Email] Skipped owner notification for contact ${contact.referenceId}: EMAIL_USER/EMAIL_PASS/EMAIL_FROM not configured.`
+      `[Email] Skipped owner notification for contact ${contact.referenceId}: EMAIL_USER/EMAIL_PASS/EMAIL_FROM not configured ` +
+        `(presence: user=${presence.EMAIL_USER}, pass=${presence.EMAIL_PASS}, from=${presence.EMAIL_FROM}).`
     );
     return {
       configured: false,
@@ -237,5 +242,16 @@ export async function sendContactEmails(contact) {
     notificationSent,
     confirmationSent,
     ...(!notificationSent ? { reason: 'Owner contact email notification failed to deliver.' } : {}),
+  };
+}
+
+/**
+ * Safe email diagnostics: configured flag + presence booleans. Never returns secret values.
+ */
+export function getEmailDiagnostics() {
+  const presence = getEmailEnvPresence();
+  return {
+    configured: isEmailServiceConfigured(),
+    presence,
   };
 }

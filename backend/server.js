@@ -1,9 +1,11 @@
-import dotenv from 'dotenv';
+import { loadEnvironment } from './src/config/env.js';
 import { createApiApp } from './src/app.js';
 import { connectDatabase, disconnectDatabase } from './src/config/db.js';
 import { errorHandler, notFoundApiHandler } from './src/middleware/errorHandler.js';
 
-dotenv.config();
+// Load environment (root .env then backend/.env). Platform-injected variables
+// (e.g. Render) always take precedence; secret values are never logged.
+loadEnvironment();
 
 const PORT = Number(process.env.PORT || 5000);
 

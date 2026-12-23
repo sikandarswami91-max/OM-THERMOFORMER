@@ -4,6 +4,7 @@ import { getDatabaseStatus } from '../config/db.js';
 import { VERIFIED_MACHINES, VERIFIED_PRODUCTS } from '../utils/catalogData.js';
 import { sendSuccess } from '../utils/apiResponse.js';
 import { isEmailServiceConfigured } from '../services/emailService.js';
+import { getEmailEnvPresence } from '../config/env.js';
 import { adminRoutes } from './adminRoutes.js';
 import { contactRoutes } from './contactRoutes.js';
 import { enquiryRoutes } from './enquiryRoutes.js';
@@ -18,6 +19,20 @@ apiRoutes.get('/health', (_req, res) => {
     service: 'om-thermoformer-backend',
     database: getDatabaseStatus(),
     emailConfigured: isEmailServiceConfigured(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Safe configuration diagnostics (presence booleans only, never secret values).
+apiRoutes.get('/config-check', (_req, res) => {
+  return sendSuccess(res, 200, {
+    status: 'ok',
+    service: 'om-thermoformer-backend',
+    database: getDatabaseStatus(),
+    email: {
+      configured: isEmailServiceConfigured(),
+      presence: getEmailEnvPresence(),
+    },
     timestamp: new Date().toISOString(),
   });
 });
