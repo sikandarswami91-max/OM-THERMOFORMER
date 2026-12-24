@@ -14,7 +14,7 @@ export interface FormSuccessState {
   referenceId: string;
   headline: string;
   emailNotificationSent?: boolean;
-  emailStatus?: 'queued' | 'sent' | 'not_configured' | 'failed';
+  emailStatus?: 'queued' | 'accepted' | 'sent' | 'not_configured' | 'failed';
   whatsappHref?: string;
 }
 

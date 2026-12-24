@@ -13,7 +13,7 @@ export function cleanText(value, maxLength = 200) {
 }
 
 /**
- * Escapes HTML special characters for safe Nodemailer HTML email bodies.
+ * Escapes HTML special characters for safe HTML email bodies.
  */
 export function escapeHtml(value) {
   return String(value || '')

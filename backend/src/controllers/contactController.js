@@ -167,10 +167,14 @@ export async function createContact(req, res, next) {
               if (storage === 'mongodb' && isMongoReady()) {
                 await Contact.updateOne(
                   { referenceId: effectiveReferenceId },
-                  { $set: { emailNotificationSent: true } }
+                  { $set: { emailNotificationSent: true, emailStatus: emailResult.status || 'accepted', resendMessageId: emailResult.messageId || '' } }
                 );
               } else {
-                updateFallbackContactEmailStatus(effectiveReferenceId, true);
+                updateFallbackContactEmailStatus(effectiveReferenceId, {
+                  sent: true,
+                  messageId: emailResult.messageId,
+                  status: emailResult.status || 'accepted',
+                });
               }
             } catch (flagError) {
               console.error(

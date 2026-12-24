@@ -23,11 +23,7 @@ const BACKEND_ENV_PATH = path.resolve(BACKEND_DIR, '.env');
 
 // Variables whose presence we safely report. Booleans only — never the values.
 const EMAIL_VARS = [
-  'EMAIL_HOST',
-  'EMAIL_PORT',
-  'EMAIL_SECURE',
-  'EMAIL_USER',
-  'EMAIL_PASS',
+  'RESEND_API_KEY',
   'EMAIL_FROM',
   'EMAIL_TO',
 ];
@@ -38,7 +34,7 @@ function isPresent(key) {
 }
 
 /**
- * Safe presence report: { EMAIL_USER: true, ... } — booleans only, never values.
+ * Safe presence report: { RESEND_API_KEY: true, ... } — booleans only, never values.
  */
 export function getEnvPresence() {
   const presence = {};

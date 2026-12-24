@@ -200,10 +200,14 @@ export async function createEnquiry(req, res, next) {
               if (storage === 'mongodb' && isMongoReady()) {
                 await Enquiry.updateOne(
                   { referenceId: effectiveReferenceId },
-                  { $set: { emailNotificationSent: true } }
+                  { $set: { emailNotificationSent: true, emailStatus: emailResult.status || 'accepted', resendMessageId: emailResult.messageId || '' } }
                 );
               } else {
-                updateFallbackEnquiryEmailStatus(effectiveReferenceId, true);
+                updateFallbackEnquiryEmailStatus(effectiveReferenceId, {
+              sent: true,
+              messageId: emailResult.messageId,
+              status: emailResult.status || 'accepted',
+            });
               }
             } catch (flagError) {
               console.error(

@@ -22,14 +22,11 @@ function resolveFromEmail() {
   const explicitFrom = (process.env.EMAIL_FROM || '').trim();
   const parsedFrom = extractEmailAddress(explicitFrom);
   if (parsedFrom) return parsedFrom;
-
-  const user = (process.env.EMAIL_USER || '').trim();
-  if (user && isValidEmail(user)) return user;
   return '';
 }
 
 function resolveApiKey() {
-  return (process.env.EMAIL_PASS || '').trim();
+  return (process.env.RESEND_API_KEY || '').trim();
 }
 
 export function isTestingSender(fromEmail = resolveFromEmail()) {
@@ -171,9 +168,10 @@ async function sendViaResendApi({
       if (response.ok) {
         const messageId = responseData?.id || 'unknown';
         console.log(
-          `[Email] Delivered ${contextLabel} via Resend HTTPS API (messageId=${messageId}, attempt=${attempt}).`
+          `[Email] Accepted ${contextLabel} via Resend HTTPS API (messageId=${messageId}, attempt=${attempt}). ` +
+            `Note: API acceptance is not delivery confirmation; final status (delivered/bounced/failed) requires Resend webhooks.`
         );
-        return { ok: true, id: messageId, status: response.status };
+        return { ok: true, messageId, id: messageId, status: 'accepted' };
       }
 
       const providerMessage =
@@ -276,8 +274,8 @@ export async function sendEnquiryEmails(enquiry) {
   if (!apiKey || !fromEmail || !ownerTo) {
     const presence = getEmailEnvPresence();
     console.warn(
-      `[Email] Skipped emails for enquiry ${enquiry.referenceId}: EMAIL_PASS/EMAIL_FROM/EMAIL_TO not fully configured ` +
-        `(presence: pass=${presence.EMAIL_PASS}, from=${presence.EMAIL_FROM}, to=${presence.EMAIL_TO}).`
+      `[Email] Skipped emails for enquiry ${enquiry.referenceId}: RESEND_API_KEY/EMAIL_FROM/EMAIL_TO not fully configured ` +
+        `(presence: key=${presence.RESEND_API_KEY}, from=${presence.EMAIL_FROM}, to=${presence.EMAIL_TO}).`
     );
     return {
       configured: false,
@@ -390,7 +388,9 @@ export async function sendEnquiryEmails(enquiry) {
     configured: true,
     notificationSent: ownerResult.ok,
     confirmationSent: confirmationResult.ok,
-    status: ownerResult.ok ? 'sent' : 'failed',
+    status: ownerResult.ok ? 'accepted' : 'failed',
+    messageId: ownerResult.ok ? ownerResult.messageId : undefined,
+    confirmationMessageId: confirmationResult.ok ? confirmationResult.messageId : undefined,
     ...(ownerResult.ok
       ? {}
       : {
@@ -421,8 +421,8 @@ export async function sendContactEmails(contact) {
   if (!apiKey || !fromEmail || !ownerTo) {
     const presence = getEmailEnvPresence();
     console.warn(
-      `[Email] Skipped emails for contact ${contact.referenceId}: EMAIL_PASS/EMAIL_FROM/EMAIL_TO not fully configured ` +
-        `(presence: pass=${presence.EMAIL_PASS}, from=${presence.EMAIL_FROM}, to=${presence.EMAIL_TO}).`
+      `[Email] Skipped emails for contact ${contact.referenceId}: RESEND_API_KEY/EMAIL_FROM/EMAIL_TO not fully configured ` +
+        `(presence: key=${presence.RESEND_API_KEY}, from=${presence.EMAIL_FROM}, to=${presence.EMAIL_TO}).`
     );
     return {
       configured: false,
@@ -517,7 +517,9 @@ export async function sendContactEmails(contact) {
     configured: true,
     notificationSent: ownerResult.ok,
     confirmationSent: confirmationResult.ok,
-    status: ownerResult.ok ? 'sent' : 'failed',
+    status: ownerResult.ok ? 'accepted' : 'failed',
+    messageId: ownerResult.ok ? ownerResult.messageId : undefined,
+    confirmationMessageId: confirmationResult.ok ? confirmationResult.messageId : undefined,
     ...(ownerResult.ok
       ? {}
       : {

@@ -81,13 +81,16 @@ export function deleteFallbackEnquiry(referenceId) {
   return true;
 }
 
-export function updateFallbackEnquiryEmailStatus(referenceId, sent) {
+export function updateFallbackEnquiryEmailStatus(referenceId, opts = {}) {
   const items = readList('enquiries.json');
   const idx = items.findIndex((i) => (i.referenceId || i.id) === referenceId);
   if (idx === -1) return null;
+  const sent = Boolean(opts.sent);
   items[idx] = {
     ...items[idx],
-    emailNotificationSent: Boolean(sent),
+    emailNotificationSent: sent,
+    emailStatus: opts.status || (sent ? 'accepted' : 'not_configured'),
+    resendMessageId: opts.messageId || items[idx].resendMessageId || '',
     updatedDate: new Date().toISOString(),
   };
   writeList('enquiries.json', items);
@@ -106,13 +109,16 @@ export function findFallbackContactByIdempotencyKey(idempotencyKey) {
   return items.find((i) => i.idempotencyKey && i.idempotencyKey === idempotencyKey) || null;
 }
 
-export function updateFallbackContactEmailStatus(referenceId, sent) {
+export function updateFallbackContactEmailStatus(referenceId, opts = {}) {
   const items = readList('contacts.json');
   const idx = items.findIndex((i) => (i.referenceId || i.id) === referenceId);
   if (idx === -1) return null;
+  const sent = Boolean(opts.sent);
   items[idx] = {
     ...items[idx],
-    emailNotificationSent: Boolean(sent),
+    emailNotificationSent: sent,
+    emailStatus: opts.status || (sent ? 'accepted' : 'not_configured'),
+    resendMessageId: opts.messageId || items[idx].resendMessageId || '',
     updatedDate: new Date().toISOString(),
   };
   writeList('contacts.json', items);

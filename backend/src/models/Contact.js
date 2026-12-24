@@ -62,6 +62,16 @@ const contactSchema = new mongoose.Schema(
       unique: true,
       sparse: true,
     },
+    resendMessageId: {
+      type: String,
+      trim: true,
+      maxlength: 128,
+    },
+    emailStatus: {
+      type: String,
+      trim: true,
+      maxlength: 40,
+    },
   },
   {
     timestamps: { createdAt: 'createdDate', updatedAt: 'updatedDate' },
