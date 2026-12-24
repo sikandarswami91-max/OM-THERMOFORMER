@@ -19,8 +19,8 @@ export const COMPANY_INFO = {
   phoneHref: 'tel:+919198431459',
   whatsappNumber: '919198431459',
   whatsappHref: 'https://wa.me/919198431459',
-  email: 'sikandarswami91@gmail.com',
-  emailHref: 'mailto:sikandarswami91@gmail.com',
+  email: 'sikandarbharti799200@gmail.com',
+  emailHref: 'mailto:sikandarbharti799200@gmail.com',
   address:
     'Plot No. 123, Sanjaypur Colony, Ballabgarh, Faridabad, Haryana.',
   footerSummary:

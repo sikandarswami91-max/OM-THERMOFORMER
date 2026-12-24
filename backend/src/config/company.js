@@ -13,7 +13,7 @@ export function getCompanyConfig() {
     phone: contactPhone,
     phoneDisplay: `+91 ${contactPhone.slice(-10)}`,
     whatsappNumber,
-    email: (process.env.EMAIL_TO || 'sikandarswami91@gmail.com').trim(),
+    email: (process.env.EMAIL_TO || 'sikandarbharti799200@gmail.com').trim(),
     address:
       (process.env.COMPANY_ADDRESS || '').trim() ||
       'Plot No. 123, Sanjaypur Colony, Near Pawan Hospital, Ballabgarh, Faridabad, Haryana.',
