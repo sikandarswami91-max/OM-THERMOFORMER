@@ -168,7 +168,7 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="h-full w-full sm:max-w-xs mx-2 sm:mx-0 bg-white border-l-2 border-gold flex flex-col"
+              className="h-full max-w-full sm:max-w-xs sm:mx-0 bg-white border-l-2 border-gold flex flex-col"
             >
               <div className="flex items-center justify-between px-5 py-4 bg-grad-navy-royal text-white shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
