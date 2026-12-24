@@ -30,6 +30,15 @@ export function getCanonicalOrigin(): string {
   return '';
 }
 
+/**
+ * Returns true when the frontend is configured to call a remote backend API.
+ * Falls back to relative /api/* paths (same-origin) when VITE_API_URL is empty,
+ * which works for the unified server.ts local/dev setup.
+ */
+export function isRemoteApiConfigured(): boolean {
+  return SITE_CONFIG.apiBaseUrl.length > 0;
+}
+
 export function isValidGaMeasurementId(id: string): boolean {
   return /^G-[A-Z0-9]{4,20}$/i.test(id.trim());
 }

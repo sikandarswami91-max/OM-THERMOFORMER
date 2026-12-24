@@ -434,7 +434,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: Math.min(idx * 0.08, 0.32), duration: 0.55 }}
-                className="gold-border-card group shrink-0 w-[85vw] sm:w-[340px] lg:w-[380px] snap-start bg-white rounded-sm overflow-hidden flex flex-col justify-between"
+                className="gold-border-card group shrink-0 w-full sm:w-[85vw] lg:w-[380px] snap-start bg-white rounded-sm overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-[16/10] overflow-hidden bg-light-blue border-b border-outline-variant">

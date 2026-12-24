@@ -39,7 +39,9 @@ export function isTestingSender(fromEmail = resolveFromEmail()) {
 export function isEmailServiceConfigured() {
   const apiKey = resolveApiKey();
   const fromEmail = resolveFromEmail();
-  const ownerTo = extractEmailAddress(getCompanyConfig().email);
+  // Require EMAIL_TO to be explicitly configured; do not fall back to the
+  // hardcoded default in getCompanyConfig() for the configuration check.
+  const ownerTo = extractEmailAddress(process.env.EMAIL_TO || '');
   return Boolean(apiKey && fromEmail && ownerTo);
 }
 
