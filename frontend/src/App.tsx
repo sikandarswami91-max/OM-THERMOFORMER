@@ -190,11 +190,11 @@ export default function App() {
       <EnquiryProvider>
         <SeoHead route={activeRoute} />
         <Analytics route={activeRoute} />
-        <div className="min-h-screen flex flex-col bg-background text-on-background">
+        <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-background text-on-background">
           <PreloaderOverlay />
           <ScrollProgressBar />
           <Header activeRoute={activeRoute ?? PageRoute.HOME} onNavigate={handleNavigate} />
-          <main className="flex-1">
+          <main className="flex-1 w-full max-w-full overflow-x-clip">
             <AnimatePresence mode="wait">
               <PageTransition routeKey={activeRoute ?? 'not-found'}>{renderPage()}</PageTransition>
             </AnimatePresence>

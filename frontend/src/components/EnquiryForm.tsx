@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Loader2, MessageCircle, Send } from 'lucide-react';
+import { Loader2, MessageCircle, Phone, Send } from 'lucide-react';
 import { CATALOGUE_ITEMS, COMPANY_INFO } from '../data/siteData';
 import { submitEnquiryToBackend } from '../lib/api';
 import type { EnquiryCategory, EnquiryPrefill, EnquiryType } from '../types';
@@ -253,8 +253,7 @@ export function EnquiryForm({
     if (!validate()) {
       setFormStatus('error');
       setErrorNotice({
-        headline: 'Please check the highlighted fields before submitting.',
-        detail: 'Complete all required fields and try again.',
+        headline: 'Please fill all required fields correctly.',
         errorType: 'validation',
       });
       scrollToNotice();
@@ -299,8 +298,7 @@ export function EnquiryForm({
         }
         setFormStatus('error');
         setErrorNotice({
-          headline: 'Sorry, your enquiry could not be submitted. Please try again.',
-          detail: result.error,
+          headline: result.error || 'Failed to send enquiry. Please try again.',
           errorType: result.errorType,
         });
         scrollToNotice();
@@ -321,7 +319,7 @@ export function EnquiryForm({
       setFormStatus('success');
       setSuccessNotice({
         referenceId: result.enquiry.id,
-        headline: 'Thank you for your enquiry! Our team will contact you soon.',
+        headline: 'Enquiry successfully sent!',
         emailNotificationSent: result.emailStatus
           ? result.emailStatus.notificationSent
           : result.enquiry.emailNotificationSent,
@@ -592,6 +590,13 @@ export function EnquiryForm({
               </>
             )}
           </button>
+          <a
+            href={COMPANY_INFO.directCallHref}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-grad-navy-royal text-gold-light border border-royal font-label text-xs font-bold uppercase tracking-wider hover:brightness-110 hover:-translate-y-0.5 transition-all"
+          >
+            <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Call</span>
+          </a>
           <a
             href={buildWhatsAppMessage()}
             target="_blank"

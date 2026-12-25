@@ -155,31 +155,28 @@ function classifySubmissionError(
   data: Record<string, unknown>
 ): { errorType: SubmissionErrorType; detail: string } {
   const serverCode = typeof data.code === 'string' ? data.code : '';
-  const serverMsg = typeof data.error === 'string' ? data.error.trim() : '';
 
   if (status === 400 || serverCode === 'VALIDATION_ERROR') {
     return {
       errorType: 'validation',
-      detail: serverMsg || 'Please check the highlighted fields and correct any errors.',
+      detail: 'Please fill all required fields correctly.',
     };
   }
   if (status === 429) {
     return {
       errorType: 'rate_limit',
-      detail:
-        serverMsg || 'Too many submissions in a short time. Please wait a few minutes and try again.',
+      detail: 'Too many requests. Please wait and try again.',
     };
   }
   if (serverCode === 'DATABASE_ERROR' || status === 503) {
     return {
       errorType: 'database',
-      detail:
-        serverMsg || 'We could not save your enquiry to our database right now. Please try again shortly.',
+      detail: 'Failed to send enquiry. Please try again.',
     };
   }
   return {
     errorType: 'server',
-    detail: serverMsg || 'A server error prevented submission. Please try again or contact us on WhatsApp.',
+    detail: 'Failed to send enquiry. Please try again.',
   };
 }
 
@@ -190,21 +187,18 @@ function classifyNetworkFailure(error: unknown): {
   if (error instanceof DOMException && error.name === 'AbortError') {
     return {
       errorType: 'timeout',
-      detail:
-        'The request timed out while waiting for the server. Please check your connection and try again.',
+      detail: 'Request timed out. Please try again.',
     };
   }
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return {
       errorType: 'network',
-      detail:
-        'You appear to be offline. Please check your internet connection and try again.',
+      detail: 'Network error. Please check your connection.',
     };
   }
   return {
     errorType: 'network',
-    detail:
-      'Unable to connect to the server. Please check your internet connection and try again.',
+    detail: 'Network error. Please try again.',
   };
 }
 

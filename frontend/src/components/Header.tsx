@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { PageRoute } from '../types';
 
@@ -59,34 +59,34 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 bg-white transition-all duration-300 ${
+        className={`sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-white transition-all duration-300 ${
           scrolled ? 'border-b-2 border-gold shadow-md' : 'border-b border-outline-variant'
         }`}
       >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-6">
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-[64px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4 xl:gap-6">
           <button
             type="button"
             onClick={() => handleLinkClick(PageRoute.HOME)}
-            className="group flex items-center gap-2.5 shrink-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="group flex items-center gap-2 sm:gap-2.5 min-w-0 shrink text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <span className="w-10 h-10 bg-[#F5D800] border border-[#D4A700] group-hover:border-navy transition-colors rounded-sm p-0.5 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 bg-[#F5D800] border border-[#D4A700] group-hover:border-navy transition-colors rounded-sm p-0.5 flex items-center justify-center shrink-0">
               <img
                 src="/assets/om-logo.png"
                 alt="OM THERMOFORMER emblem"
                 className="w-full h-full object-contain"
               />
             </span>
-            <div className="flex flex-col leading-none">
-              <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <span className="font-[family-name:var(--font-brand)] text-[18px] font-extrabold tracking-[0.06em] text-grad-amber-gold">
+            <div className="flex flex-col leading-none min-w-0">
+              <span className="flex items-baseline gap-1 sm:gap-1.5 whitespace-nowrap">
+                <span className="font-[family-name:var(--font-brand)] text-[15px] sm:text-[18px] font-extrabold tracking-[0.05em] sm:tracking-[0.06em] text-grad-amber-gold">
                   OM
                 </span>
-                <span className="font-[family-name:var(--font-brand)] text-[14.5px] font-bold tracking-[0.05em] text-grad-blue">
+                <span className="font-[family-name:var(--font-brand)] text-[12px] sm:text-[14.5px] font-bold tracking-[0.03em] sm:tracking-[0.05em] text-grad-blue truncate">
                   THERMOFORMER
                 </span>
               </span>
               <span className="h-[1.5px] w-full bg-gradient-to-r from-gold via-royal to-[#d9e2ec] my-0.5" aria-hidden="true" />
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-royal whitespace-nowrap">
+              <span className="font-mono text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-royal whitespace-nowrap truncate">
                 {COMPANY_INFO.tagline}
               </span>
             </div>
@@ -122,7 +122,19 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href={COMPANY_INFO.directCallHref}
+              aria-label={`Call ${COMPANY_INFO.directCallDisplay}`}
+              title={`Call ${COMPANY_INFO.directCallDisplay}`}
+              className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-sm border border-royal bg-light-blue text-navy hover:bg-navy hover:text-gold-light hover:border-navy transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="hidden md:inline font-mono text-xs font-bold tabular-nums">
+                {COMPANY_INFO.directCallDisplay}
+              </span>
+            </a>
+
             <button
               type="button"
               onClick={() => handleLinkClick(PageRoute.CONTACT, true)}
@@ -136,7 +148,7 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant bg-white text-navy hover:border-gold hover:bg-accent-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="xl:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-sm border border-outline-variant bg-white text-navy hover:border-gold hover:bg-accent-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -153,7 +165,7 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 flex justify-end bg-navy"
+            className="fixed inset-0 z-50 flex justify-end overflow-hidden bg-navy"
             onClick={(event) => {
               if (event.target === event.currentTarget) {
                 setDrawerOpen(false);
@@ -168,7 +180,7 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="h-full max-w-full sm:max-w-xs sm:mx-0 bg-white border-l-2 border-gold flex flex-col"
+              className="h-full w-[min(88vw,320px)] max-w-full bg-white border-l-2 border-gold flex flex-col overflow-hidden"
             >
               <div className="flex items-center justify-between px-5 py-4 bg-grad-navy-royal text-white shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -230,7 +242,14 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
                   );
                 })}
               </nav>
-              <div className="p-5 border-t border-outline-variant bg-mist shrink-0">
+              <div className="p-5 border-t border-outline-variant bg-mist shrink-0 flex flex-col gap-2.5">
+                <a
+                  href={COMPANY_INFO.directCallHref}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-grad-navy-royal text-gold-light font-label text-xs font-bold uppercase tracking-wide border border-royal hover:brightness-110 transition-all"
+                >
+                  <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Call {COMPANY_INFO.directCallDisplay}</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => handleLinkClick(PageRoute.CONTACT, true)}

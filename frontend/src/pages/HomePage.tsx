@@ -11,6 +11,7 @@ import {
   MessageCircle,
   Package,
   PackageCheck,
+  Phone,
   Play,
   Scissors,
   ShoppingBag,
@@ -127,7 +128,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             />
           </div>
 
-          <h1 className="font-headline text-[34px] leading-[42px] sm:text-[48px] sm:leading-[58px] lg:text-[64px] lg:leading-[74px] font-extrabold tracking-[-0.03em] text-navy max-w-5xl">
+          <h1 className="font-headline text-[28px] leading-[36px] sm:text-[48px] sm:leading-[58px] lg:text-[64px] lg:leading-[74px] font-extrabold tracking-[-0.03em] text-navy max-w-5xl break-words">
             <span className="block sm:inline">Innovative </span>
             <BlurPhraseRotator phrases={HERO_ROTATING_PHRASES} intervalMs={2500} />
             <span className="block mt-1">With OM THERMOFORMER</span>
@@ -903,6 +904,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                   <a
+                    href={COMPANY_INFO.directCallHref}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-white text-navy font-label text-sm font-bold border border-gold hover:bg-light-blue hover:-translate-y-0.5 transition-all whitespace-nowrap"
+                  >
+                    <Phone className="w-4 h-4 text-royal shrink-0" aria-hidden="true" />
+                    <span>Call {COMPANY_INFO.directCallDisplay}</span>
+                  </a>
+                  <a
                     href={COMPANY_INFO.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -921,6 +929,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <p className="text-[13px] leading-[20px] text-on-primary-container">
                   <strong className="text-white font-semibold">Contact Person:</strong>{' '}
                   {COMPANY_INFO.contactPerson}
+                </p>
+                <p className="text-[13px] leading-[20px] text-on-primary-container tabular-nums">
+                  <strong className="text-white font-semibold">Direct Call:</strong>{' '}
+                  <a
+                    href={COMPANY_INFO.directCallHref}
+                    className="text-gold-light font-semibold hover:underline"
+                  >
+                    {COMPANY_INFO.directCallDisplay}
+                  </a>
                 </p>
                 <p className="text-[13px] leading-[20px] text-on-primary-container tabular-nums">
                   <strong className="text-white font-semibold">Mobile / WhatsApp:</strong>{' '}

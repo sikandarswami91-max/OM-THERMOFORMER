@@ -17,6 +17,8 @@ export const COMPANY_INFO = {
   contactPerson: 'Vishwajeet Singh',
   phoneDisplay: '+91 9198431459',
   phoneHref: 'tel:+919198431459',
+  directCallDisplay: '9971990101',
+  directCallHref: 'tel:9971990101',
   whatsappNumber: '919198431459',
   whatsappHref: 'https://wa.me/919198431459',
   email: 'sikandarbharti799200@gmail.com',

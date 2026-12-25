@@ -27,7 +27,7 @@ export function ContactPage({
 }: ContactPageProps) {
 
   return (
-    <div className="bg-surface">
+    <div className="bg-surface overflow-x-clip">
       <PageBanner
         variant="contact"
         onBack={onBack}
@@ -89,13 +89,29 @@ export function ContactPage({
                   </div>
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-gold-light mt-0.5 shrink-0" aria-hidden="true" />
-                    <div>
+                    <div className="flex flex-col gap-1.5 min-w-0">
                       <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container">
-                        Phone &amp; WhatsApp
+                        Direct Call
+                      </span>
+                      <a
+                        href={COMPANY_INFO.directCallHref}
+                        className="inline-flex items-center gap-2 text-gold-light font-bold hover:underline tabular-nums w-fit"
+                      >
+                        <span>{COMPANY_INFO.directCallDisplay}</span>
+                      </a>
+                      <a
+                        href={COMPANY_INFO.directCallHref}
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-grad-gold text-navy font-label text-xs font-bold uppercase tracking-wider border border-gold-deep btn-shimmer w-fit"
+                      >
+                        <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Call Now</span>
+                      </a>
+                      <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container pt-1">
+                        WhatsApp
                       </span>
                       <a
                         href={COMPANY_INFO.phoneHref}
-                        className="text-gold-light font-medium hover:underline tabular-nums"
+                        className="text-gold-light font-medium hover:underline tabular-nums w-fit"
                       >
                         {COMPANY_INFO.phoneDisplay}
                       </a>

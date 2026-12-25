@@ -398,12 +398,13 @@ export function PageTransition({
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
-    return <div>{children}</div>;
+    return <div className="w-full max-w-full overflow-x-clip">{children}</div>;
   }
 
   return (
     <motion.div
       key={routeKey}
+      className="w-full max-w-full overflow-x-clip"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}

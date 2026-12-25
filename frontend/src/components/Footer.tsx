@@ -1,3 +1,4 @@
+import { Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { PageRoute } from '../types';
 
@@ -7,28 +8,28 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-grad-navy-royal text-white overflow-hidden">
+    <footer className="w-full max-w-full bg-grad-navy-royal text-white overflow-x-clip">
       <div className="h-1 w-full bg-grad-gold" aria-hidden="true" />
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4 flex flex-col gap-4">
           <button
             type="button"
             onClick={() => onNavigate(PageRoute.HOME)}
-            className="flex items-center gap-3 self-start text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="flex items-center gap-2.5 sm:gap-3 self-start max-w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
-            <span className="w-12 h-12 bg-[#F5D800] p-1 rounded-sm border border-[#D4A700] flex items-center justify-center shrink-0">
+            <span className="w-11 h-11 sm:w-12 sm:h-12 bg-[#F5D800] p-1 rounded-sm border border-[#D4A700] flex items-center justify-center shrink-0">
               <img
                 src="/assets/om-logo.png"
                 alt="OM THERMOFORMER emblem"
                 className="w-full h-full object-contain"
               />
             </span>
-            <div className="flex flex-col leading-none">
+            <div className="flex flex-col leading-none min-w-0">
               <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-                <span className="font-[family-name:var(--font-brand)] text-[20px] font-extrabold tracking-[0.06em] text-grad-gold">
+                <span className="font-[family-name:var(--font-brand)] text-[17px] sm:text-[20px] font-extrabold tracking-[0.05em] sm:tracking-[0.06em] text-grad-gold">
                   OM
                 </span>
-                <span className="font-[family-name:var(--font-brand)] text-[15.5px] font-bold tracking-[0.05em] text-white">
+                <span className="font-[family-name:var(--font-brand)] text-[13.5px] sm:text-[15.5px] font-bold tracking-[0.04em] sm:tracking-[0.05em] text-white">
                   THERMOFORMER
                 </span>
               </span>
@@ -93,6 +94,13 @@ export function Footer({ onNavigate }: FooterProps) {
           <p className="text-[13px] leading-[20px] text-white font-semibold">
             {COMPANY_INFO.contactPerson}
           </p>
+          <a
+            href={COMPANY_INFO.directCallHref}
+            className="inline-flex items-center gap-2 text-[13px] leading-[20px] text-gold-light hover:text-gold transition-colors font-mono font-semibold tabular-nums w-fit"
+          >
+            <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>{COMPANY_INFO.directCallDisplay}</span>
+          </a>
           <a
             href={COMPANY_INFO.phoneHref}
             className="text-[13px] leading-[20px] text-on-primary-container hover:text-gold-light transition-colors font-mono tabular-nums w-fit"
