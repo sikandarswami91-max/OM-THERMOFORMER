@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { AiAssistantWidget } from './components/AiAssistantWidget';
 import { Analytics } from './components/Analytics';
 import { FloatingEnquiryButton } from './components/FloatingEnquiryButton';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -202,6 +203,7 @@ export default function App() {
           <Footer onNavigate={handleNavigate} />
           <FloatingEnquiryButton />
           <FloatingWhatsApp />
+          <AiAssistantWidget />
         </div>
       </EnquiryProvider>
     </MotionConfig>

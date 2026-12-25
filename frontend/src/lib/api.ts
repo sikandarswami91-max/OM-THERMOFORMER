@@ -522,3 +522,75 @@ export async function deleteEnquiryApi(token: string, id: string): Promise<boole
     return false;
   }
 }
+
+export interface AiSuggestionItem {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  specifications: string;
+  enquiryCategory: string;
+  type: 'product' | 'machine';
+}
+
+export interface AiChatHistoryItem {
+  role: 'user' | 'model';
+  text: string;
+}
+
+export async function sendAiChatMessage(payload: {
+  message: string;
+  history?: AiChatHistoryItem[];
+}): Promise<
+  | {
+      ok: true;
+      reply: string;
+      suggestions: AiSuggestionItem[];
+      source: 'gemini' | 'catalog-fallback';
+    }
+  | {
+      ok: false;
+      error: string;
+    }
+> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const res = await fetch(apiUrl('/api/ai/chat'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const data = await parseJsonSafe(res);
+
+    if (res.status === 429) {
+      return {
+        ok: false,
+        error: 'Too many messages. Please wait a minute and try again.',
+      };
+    }
+
+    if (!res.ok || data.success !== true || typeof data.reply !== 'string') {
+      return {
+        ok: false,
+        error: 'Unable to respond right now. Please call 9971990101 for help.',
+      };
+    }
+
+    return {
+      ok: true,
+      reply: data.reply,
+      suggestions: Array.isArray(data.suggestions) ? (data.suggestions as AiSuggestionItem[]) : [],
+      source: data.source === 'gemini' ? 'gemini' : 'catalog-fallback',
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Connection issue. Please try again or call 9971990101.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}

@@ -1,6 +1,7 @@
 import { isMongoReady } from '../config/db.js';
 import { Enquiry } from '../models/Enquiry.js';
 import { ALLOWED_ENQUIRY_STATUSES, isValidReferenceId } from '../middleware/validate.js';
+import { generateEnquirySummary } from '../services/aiService.js';
 import { isEmailServiceConfigured, sendEnquiryEmails } from '../services/emailService.js';
 import {
   addFallbackEnquiry,
@@ -194,7 +195,21 @@ export async function createEnquiry(req, res, next) {
       const savedSnapshot = saved.toObject ? saved.toObject() : { ...saved };
       setImmediate(async () => {
         try {
-          const emailResult = await sendEnquiryEmails(savedSnapshot);
+          // Optional non-PII AI summary (never blocks or fails normal enquiry/email flow)
+          let aiSummary = null;
+          try {
+            aiSummary = await generateEnquirySummary(savedSnapshot);
+          } catch (aiError) {
+            console.warn(
+              `[AI] Enquiry summary skipped for ${effectiveReferenceId}:`,
+              aiError?.message || aiError
+            );
+          }
+
+          const emailResult = await sendEnquiryEmails({
+            ...savedSnapshot,
+            ...(aiSummary ? { aiSummary } : {}),
+          });
           if (emailResult.notificationSent) {
             try {
               if (storage === 'mongodb' && isMongoReady()) {

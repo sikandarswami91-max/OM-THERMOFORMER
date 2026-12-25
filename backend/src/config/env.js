@@ -27,7 +27,7 @@ const EMAIL_VARS = [
   'EMAIL_FROM',
   'EMAIL_TO',
 ];
-const OTHER_VARS = ['MONGO_URI', 'FRONTEND_URL', 'APP_URL', 'ADMIN_PASSCODE'];
+const OTHER_VARS = ['MONGO_URI', 'FRONTEND_URL', 'APP_URL', 'ADMIN_PASSCODE', 'GEMINI_API_KEY'];
 
 function isPresent(key) {
   return Boolean(process.env[key] && String(process.env[key]).trim().length > 0);

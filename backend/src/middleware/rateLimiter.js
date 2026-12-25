@@ -23,3 +23,14 @@ export const authLimiter = rateLimit({
   legacyHeaders: false,
   message: { success: false, error: 'Too many sign-in attempts. Please wait and try again.' },
 });
+
+export const aiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: 'Too many AI assistant requests. Please wait a few minutes and try again.',
+  },
+});

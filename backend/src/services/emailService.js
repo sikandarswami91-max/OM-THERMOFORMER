@@ -321,6 +321,14 @@ export async function sendEnquiryEmails(enquiry) {
     )
     .join('');
 
+  const aiSummaryBlock = enquiry.aiSummary
+    ? `
+      <div style="margin:0 0 18px;padding:12px 14px;background-color:#fbf6e3;border-left:4px solid #d4af37;border-radius:0 4px 4px 0;">
+        <p style="margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#8c6400;">AI Enquiry Summary</p>
+        <p style="margin:0;font-size:13px;line-height:1.5;color:#102a43;">${escapeHtml(enquiry.aiSummary)}</p>
+      </div>`
+    : '';
+
   const ownerHtml = buildEmailLayout({
     title: `New Enquiry [${enquiry.referenceId}]`,
     subtitle: 'New Customer Enquiry Notification',
@@ -329,6 +337,7 @@ export async function sendEnquiryEmails(enquiry) {
       <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#243b53;">
         You have received a new <strong>${escapeHtml(enquiryTypeLabel)}</strong> from <strong>${escapeHtml(enquiry.customerName)}</strong>.
       </p>
+      ${aiSummaryBlock}
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin-bottom:16px;">
         ${ownerTableRows}
       </table>
