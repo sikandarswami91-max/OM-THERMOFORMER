@@ -79,14 +79,14 @@ export default defineConfig(({ mode }) => {
 
           if (siteUrl && /^https?:\/\//i.test(siteUrl)) {
             const safeOrigin = escapeAttr(siteUrl);
-            const safeImage = escapeAttr(`${siteUrl}/assets/om-logo.png`);
+            const safeImage = escapeAttr(`${siteUrl}/og-image.png`);
             nextHtml = nextHtml
               .replace(
-                '<meta property="og:image" content="/assets/om-logo.png" />',
+                '<meta property="og:image" content="/og-image.png" />',
                 `<meta property="og:image" content="${safeImage}" />`
               )
               .replace(
-                '<meta name="twitter:image" content="/assets/om-logo.png" />',
+                '<meta name="twitter:image" content="/og-image.png" />',
                 `<meta name="twitter:image" content="${safeImage}" />`
               );
             injectedTags.push(

@@ -35,7 +35,7 @@ export function SeoHead({ route }: SeoHeadProps) {
       typeof window !== 'undefined' ? window.location.pathname : '/'
     );
     const origin = getCanonicalOrigin();
-    const ogImage = origin ? `${origin}/assets/om-logo.png` : '/assets/om-logo.png';
+    const ogImage = origin ? `${origin}/og-image.png` : '/og-image.png';
 
     document.title = seo.title;
     setMetaTag('name', 'description', seo.description);
@@ -54,15 +54,16 @@ export function SeoHead({ route }: SeoHeadProps) {
     setMetaTag('property', 'og:description', seo.description);
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:image', ogImage);
-    setMetaTag('property', 'og:image:width', '256');
-    setMetaTag('property', 'og:image:height', '256');
-    setMetaTag('property', 'og:image:alt', `${SITE_CONFIG.brandName} logo`);
+    setMetaTag('property', 'og:image:type', 'image/png');
+    setMetaTag('property', 'og:image:width', '1200');
+    setMetaTag('property', 'og:image:height', '630');
+    setMetaTag('property', 'og:image:alt', `${SITE_CONFIG.brandName} — Machinery & Packaging`);
 
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', seo.title);
     setMetaTag('name', 'twitter:description', seo.description);
     setMetaTag('name', 'twitter:image', ogImage);
-    setMetaTag('name', 'twitter:image:alt', `${SITE_CONFIG.brandName} logo`);
+    setMetaTag('name', 'twitter:image:alt', `${SITE_CONFIG.brandName} — Machinery & Packaging`);
 
     const scriptId = 'seo-json-ld';
     let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;

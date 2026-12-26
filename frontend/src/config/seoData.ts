@@ -109,17 +109,48 @@ export const NOT_FOUND_SEO: PageSeoMeta = {
 export function buildStructuredData(route: PageRoute | null): Record<string, unknown> {
   const origin = getCanonicalOrigin();
   const siteId = origin ? `${origin}/#organization` : '#organization';
+  const websiteId = origin ? `${origin}/#website` : '#website';
   const localBusinessId = origin ? `${origin}/#localbusiness` : '#localbusiness';
   const logoUrl = origin ? `${origin}/assets/om-logo.png` : '/assets/om-logo.png';
+  const ogImageUrl = origin ? `${origin}/og-image.png` : '/og-image.png';
+
+  const website = {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: COMPANY_INFO.name,
+    url: origin || undefined,
+    publisher: { '@id': siteId },
+  };
 
   const organization = {
     '@type': 'Organization',
     '@id': siteId,
     name: COMPANY_INFO.name,
     url: origin || undefined,
-    logo: logoUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: logoUrl,
+      width: 256,
+      height: 256,
+    },
     email: COMPANY_INFO.email,
-    telephone: COMPANY_INFO.phoneDisplay,
+    telephone: `+91${COMPANY_INFO.directCallDisplay}`,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: `+91${COMPANY_INFO.directCallDisplay}`,
+        contactType: 'sales',
+        areaServed: 'IN',
+        availableLanguage: ['en', 'hi'],
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: COMPANY_INFO.phoneDisplay,
+        contactType: 'customer support',
+        areaServed: 'IN',
+        availableLanguage: ['en', 'hi'],
+      },
+    ],
   };
 
   const localBusiness = {
@@ -127,8 +158,8 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
     '@id': localBusinessId,
     name: COMPANY_INFO.name,
     url: origin || undefined,
-    image: logoUrl,
-    telephone: COMPANY_INFO.phoneDisplay,
+    image: ogImageUrl,
+    telephone: `+91${COMPANY_INFO.directCallDisplay}`,
     email: COMPANY_INFO.email,
     address: {
       '@type': 'PostalAddress',
@@ -139,7 +170,7 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
     },
   };
 
-  const graph: Record<string, unknown>[] = [organization, localBusiness];
+  const graph: Record<string, unknown>[] = [website, organization, localBusiness];
 
   if (route && route !== PageRoute.HOME) {
     const seo = PAGE_SEO[route];
