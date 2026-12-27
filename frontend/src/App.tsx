@@ -16,6 +16,7 @@ import { SeoHead } from './components/SeoHead';
 import { resolveLocationToRoute, routeToPath } from './config/siteConfig';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { DieManufacturingPage } from './pages/DieManufacturingPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { InfrastructurePage } from './pages/InfrastructurePage';
@@ -23,7 +24,6 @@ import { MachineryPage } from './pages/MachineryPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PackagingSolutionsPage } from './pages/PackagingSolutionsPage';
 import { ProductsCataloguePage } from './pages/ProductsCataloguePage';
-import { RawMaterialsPage } from './pages/RawMaterialsPage';
 import { VideoShowcasePage } from './pages/VideoShowcasePage';
 import type { EnquiryPrefill } from './types';
 import { PageRoute } from './types';
@@ -34,15 +34,15 @@ function readInitialRoute(): PageRoute | null {
 
 const ROUTE_LABELS: Record<PageRoute, string> = {
   [PageRoute.HOME]: 'Home',
-  [PageRoute.ABOUT]: 'About',
-  [PageRoute.PRODUCTS]: 'Products',
+  [PageRoute.ABOUT]: 'About Us',
+  [PageRoute.PRODUCTS]: 'Products & Machines',
   [PageRoute.MACHINERY]: 'Machinery',
-  [PageRoute.RAW_MATERIALS]: 'Materials',
+  [PageRoute.DIE_MANUFACTURING]: 'Die Manufacturing',
   [PageRoute.PACKAGING_SOLUTIONS]: 'Solutions',
   [PageRoute.INFRASTRUCTURE]: 'Infrastructure',
   [PageRoute.GALLERY]: 'Gallery',
   [PageRoute.VIDEO_SHOWCASE]: 'Videos',
-  [PageRoute.CONTACT]: 'Contact',
+  [PageRoute.CONTACT]: 'Contact Us',
 };
 
 export default function App() {
@@ -149,10 +149,9 @@ export default function App() {
             backLabel={backLabel}
           />
         );
-      case PageRoute.RAW_MATERIALS:
+      case PageRoute.DIE_MANUFACTURING:
         return (
-          <RawMaterialsPage
-            onNavigate={handleNavigate}
+          <DieManufacturingPage
             onBack={handleBack}
             backLabel={backLabel}
           />

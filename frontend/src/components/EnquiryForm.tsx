@@ -15,9 +15,9 @@ export const PRODUCT_OPTIONS = CATALOGUE_ITEMS.filter((item) => item.category ==
   (item) => ({ id: item.id, name: item.name })
 );
 
-export const MACHINERY_OPTIONS = CATALOGUE_ITEMS.filter((item) => item.category === 'machinery').map(
-  (item) => ({ id: item.id, name: item.name })
-);
+export const MACHINERY_OPTIONS = CATALOGUE_ITEMS.filter(
+  (item) => item.category === 'machinery' || item.category === 'dies'
+).map((item) => ({ id: item.id, name: item.name }));
 
 const ENQUIRY_TYPES: EnquiryType[] = [
   'Product Enquiry',

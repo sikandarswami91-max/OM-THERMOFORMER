@@ -4,30 +4,33 @@ import type {
   InfrastructureItem,
   MachineryItem,
   PackagingSolutionItem,
-  RawMaterialItem,
   VideoItem,
 } from '../types';
 
 export const COMPANY_INFO = {
-  name: 'OM THERMOFORMER',
+  name: 'Om Thermoformer',
   initials: 'OT',
-  tagline: 'Machinery & Packaging',
+  tagline: 'Machines & Cutting Dies',
   announcement:
-    'Thermoforming Machinery, Packaging Products & Sheet Raw Materials — Ballabgarh, Faridabad',
+    'Roller Die Cutting Machines & Custom Cutting Dies — Samaypur Colony, Faridabad (Open 24/7)',
   contactPerson: 'Vishwajeet Singh',
-  phoneDisplay: '+91 9198431459',
-  phoneHref: 'tel:+919198431459',
+  phoneDisplay: '+91 9971990101',
+  phoneHref: 'tel:9971990101',
   directCallDisplay: '9971990101',
   directCallHref: 'tel:9971990101',
-  whatsappNumber: '919198431459',
-  whatsappHref: 'https://wa.me/919198431459',
-  email: 'sikandarbharti799200@gmail.com',
-  emailHref: 'mailto:sikandarbharti799200@gmail.com',
+  secondaryPhoneDisplay: '8328319378',
+  secondaryPhoneHref: 'tel:8328319378',
+  whatsappNumber: '919971990101',
+  whatsappHref: 'https://wa.me/919971990101',
+  email: 'omthermoformers2017@gmail.com',
+  emailHref: 'mailto:omthermoformers2017@gmail.com',
+  gstin: '06OLPPS8333N1ZU',
+  businessHours: 'Open 24 Hours / 7 Days',
   address:
-    'Plot No. 123, Sanjaypur Colony, Ballabgarh, Faridabad, Haryana.',
+    'Plot No. 123, Samaypur Colony, Near Samaypur Road, Landmark: Pawan Hospital, Faridabad, District: Faridabad, Haryana, India - 121004',
   footerSummary:
-    'Industrial manufacturing partner for thermoforming machinery, custom plastic packaging products, and thermoplastic sheets & rolls.',
-  copyright: '© 2026 OM THERMOFORMER. All rights reserved.',
+    'Industrial manufacturer of roller die cutting machines, thermoforming machinery, and custom cutting dies based in Faridabad, Haryana.',
+  copyright: '© 2026 Om Thermoformer. All rights reserved.',
 };
 
 export const IMAGES = {
@@ -37,7 +40,6 @@ export const IMAGES = {
   machBlisterForming: '/assets/images/mach_blister_forming.jpg',
   machThermoforming: '/assets/images/mach_thermoforming.jpg',
   machHydraulicCutting: '/assets/images/mach_hydraulic_cutting.jpg',
-  machHoldingCutting: '/assets/images/mach_holding_cutting.jpg',
   machBlisterSealing: '/assets/images/mach_blister_sealing.jpg',
   machRollerCutting: '/assets/images/mach_roller_cutting.jpg',
   machCuttingDies: '/assets/images/mach_cutting_dies.jpg',
@@ -264,52 +266,64 @@ export const CATALOGUE_ITEMS: CatalogueItem[] = [
     enquiryLabel: 'Hydraulic Cutting Machine',
   },
   {
-    id: 'holding-and-cutting-machine',
-    name: 'Holding and Cutting Machine',
+    id: 'roller-die-cutter-and-machine',
+    name: 'ROLLER DIE CUTTER & MACHINE',
     category: 'machinery',
-    categoryLabel: 'Thermoforming Machinery',
-    shortDesc: 'Combined clamping and trimming station for accurate edge cuts on contoured blisters.',
+    categoryLabel: 'Machines',
+    shortDesc: 'Roller die cutter and machine manufactured by Om Thermoformer for die-cutting applications.',
     fullDesc:
-      'Combined pneumatic holding and trimming unit that keeps sheets aligned to cut precise flanged edges around hardware rod trays, contoured tool blisters, and box domes. Technical Specifications Available on Request.',
-    image: IMAGES.machHoldingCutting,
+      'Roller die cutter and machine manufactured by Om Thermoformer. Technical Specifications Available on Request.',
+    image: IMAGES.machRollerCutting,
     enquiryCategory: 'machinery',
-    enquiryLabel: 'Holding and Cutting Machine',
+    enquiryLabel: 'ROLLER DIE CUTTER & MACHINE',
+  },
+  {
+    id: '2-roller-cutting-machine',
+    name: '2 ROLLER CUTTING MACHINE',
+    category: 'machinery',
+    categoryLabel: 'Machines',
+    shortDesc: '2 roller cutting machine manufactured by Om Thermoformer.',
+    fullDesc:
+      '2 roller cutting machine manufactured by Om Thermoformer. Technical Specifications Available on Request.',
+    image: '',
+    enquiryCategory: 'machinery',
+    enquiryLabel: '2 ROLLER CUTTING MACHINE',
+  },
+  {
+    id: 'cutting-dies',
+    name: 'CUTTING DIES',
+    category: 'dies',
+    categoryLabel: 'Cutting Dies',
+    shortDesc: 'Custom cutting dies manufactured by Om Thermoformer.',
+    fullDesc:
+      'Custom cutting dies manufactured by Om Thermoformer for accurate trimming and die-cutting requirements. Technical Specifications Available on Request.',
+    image: IMAGES.machCuttingDies,
+    enquiryCategory: 'custom-dies',
+    enquiryLabel: 'CUTTING DIES',
+  },
+  {
+    id: 'roller-cutting-dies',
+    name: 'ROLLER CUTTING DIES',
+    category: 'dies',
+    categoryLabel: 'Cutting Dies',
+    shortDesc: 'Roller cutting dies manufactured by Om Thermoformer.',
+    fullDesc:
+      'Roller cutting dies manufactured by Om Thermoformer for roller die cutting applications. Technical Specifications Available on Request.',
+    image: '',
+    enquiryCategory: 'custom-dies',
+    enquiryLabel: 'ROLLER CUTTING DIES',
   },
   {
     id: 'blister-heat-sealing-machine',
     name: 'Blister Heat Sealing Machine',
     category: 'machinery',
-    categoryLabel: 'Thermoforming Machinery',
+    categoryLabel: 'Machines',
     shortDesc: 'Rotary pneumatic press for heat-sealing clear blisters onto printed backing cards.',
     fullDesc:
       'Industrial rotary pneumatic blister heat sealing machine equipped with an indexing table and heated aluminum platen for consistent, secure card-to-blister sealing across retail packaging lines. Technical Specifications Available on Request.',
     image: IMAGES.machBlisterSealing,
     enquiryCategory: 'machinery',
     enquiryLabel: 'Blister Heat Sealing Machine',
-  },
-  {
-    id: 'roller-die-cutting-machine',
-    name: 'Roller Die Cutting Machine',
-    category: 'machinery',
-    categoryLabel: 'Thermoforming Machinery',
-    shortDesc: 'Heavy-duty twin-roller press for smooth high-speed trimming of formed blister sheets.',
-    fullDesc:
-      'Heavy-duty steel-frame roller die cutting machine with polished chrome pressure rollers built to trim PVC, PET, APET, and HIPS thermoformed sheets cleanly using steel-rule die boards. Technical Specifications Available on Request.',
-    image: IMAGES.machRollerCutting,
-    enquiryCategory: 'machinery',
-    enquiryLabel: 'Roller Die Cutting Machine',
-  },
-  {
-    id: 'cutting-and-sealing-dies',
-    name: 'Cutting and Sealing Dies',
-    category: 'machinery',
-    categoryLabel: 'Thermoforming Machinery',
-    shortDesc: 'Custom forming molds and cutting dies shaped for exact tray cavities and blister contours.',
-    fullDesc:
-      'Custom aluminum forming molds, steel-rule cutting dies, and blister sealing fixtures built specifically for multi-cavity insert trays, hardware rod pockets, and deep-drawn blister shells. Technical Specifications Available on Request.',
-    image: IMAGES.machCuttingDies,
-    enquiryCategory: 'custom-dies',
-    enquiryLabel: 'Cutting and Sealing Dies',
   },
 ];
 
@@ -347,36 +361,36 @@ export const FEATURED_HOME_MACHINERY = [
     image: IMAGES.machHydraulicCutting,
   },
   {
-    id: 'holding-and-cutting-machine',
-    badge: 'Clamping & Trim',
-    title: 'Holding and Cutting Machine',
+    id: 'roller-die-cutter-and-machine',
+    badge: 'Machines',
+    title: 'ROLLER DIE CUTTER & MACHINE',
     description:
-      'Integrates pneumatic sheet clamping with a dedicated cutting station for accurate edge registration.',
-    image: IMAGES.machHoldingCutting,
-  },
-  {
-    id: 'blister-heat-sealing-machine',
-    badge: 'Sealing Equipment',
-    title: 'Blister Heat Sealing Machine',
-    description:
-      'Rotary pneumatic press engineered for clean, uniform blister-to-card heat sealing.',
-    image: IMAGES.machBlisterSealing,
-  },
-  {
-    id: 'roller-die-cutting-machine',
-    badge: 'Roller Trimming',
-    title: 'Roller Die Cutting Machine',
-    description:
-      'Twin chrome roller press for smooth steel-rule die cutting across wide blister sheets.',
+      'Roller die cutter and machine manufactured by Om Thermoformer for clean die-cutting operations.',
     image: IMAGES.machRollerCutting,
   },
   {
-    id: 'cutting-and-sealing-dies',
-    badge: 'Custom Tooling',
-    title: 'Cutting and Sealing Dies',
+    id: '2-roller-cutting-machine',
+    badge: 'Machines',
+    title: '2 ROLLER CUTTING MACHINE',
     description:
-      'Precision aluminum forming molds, steel-rule cutting dies, and heat-sealing tooling.',
+      '2 roller cutting machine manufactured by Om Thermoformer. Technical specifications available on request.',
+    image: '',
+  },
+  {
+    id: 'cutting-dies',
+    badge: 'Cutting Dies',
+    title: 'CUTTING DIES',
+    description:
+      'Custom cutting dies manufactured by Om Thermoformer.',
     image: IMAGES.machCuttingDies,
+  },
+  {
+    id: 'roller-cutting-dies',
+    badge: 'Cutting Dies',
+    title: 'ROLLER CUTTING DIES',
+    description:
+      'Roller cutting dies manufactured by Om Thermoformer.',
+    image: '',
   },
 ];
 
@@ -473,18 +487,28 @@ export const MACHINERY_ITEMS: MachineryItem[] = [
     enquiryCategory: 'machinery',
   },
   {
-    id: 'holding-and-cutting-machine',
-    badge: '05 · Clamping & Trim',
-    title: 'Holding and Cutting Machine',
+    id: 'roller-die-cutter-and-machine',
+    badge: '05 · Machines',
+    title: 'ROLLER DIE CUTTER & MACHINE',
     description:
-      'Integrates secure pneumatic sheet clamping with a dedicated trimming station to prevent shifting and cut accurate perimeter flanges around hardware insert trays and contoured blister covers. Technical Specifications Available on Request.',
-    image: IMAGES.machHoldingCutting,
+      'Roller die cutter and machine manufactured by Om Thermoformer. Technical Specifications Available on Request.',
+    image: IMAGES.machRollerCutting,
+    ctaLabel: 'Request Machine Enquiry',
+    enquiryCategory: 'machinery',
+  },
+  {
+    id: '2-roller-cutting-machine',
+    badge: '06 · Machines',
+    title: '2 ROLLER CUTTING MACHINE',
+    description:
+      '2 roller cutting machine manufactured by Om Thermoformer. Technical Specifications Available on Request.',
+    image: '',
     ctaLabel: 'Request Machine Enquiry',
     enquiryCategory: 'machinery',
   },
   {
     id: 'blister-heat-sealing-machine',
-    badge: '06 · Blister Sealing',
+    badge: '07 · Blister Sealing',
     title: 'Blister Heat Sealing Machine',
     description:
       'Rotary pneumatic heat sealing press engineered to seal clear PVC and PET blister shells securely onto printed backing cards with consistent temperature and pressure control. Technical Specifications Available on Request.',
@@ -493,71 +517,51 @@ export const MACHINERY_ITEMS: MachineryItem[] = [
     enquiryCategory: 'machinery',
   },
   {
-    id: 'roller-die-cutting-machine',
-    badge: '07 · Roller Die Cutting',
-    title: 'Roller Die Cutting Machine',
+    id: 'cutting-dies',
+    badge: '08 · Cutting Dies',
+    title: 'CUTTING DIES',
     description:
-      'Heavy-duty steel-frame roller cutting press equipped with polished chrome rollers for smooth, clean steel-rule die trimming across wide formed blister and tray sheets. Technical Specifications Available on Request.',
-    image: IMAGES.machRollerCutting,
-    ctaLabel: 'Request Machine Enquiry',
-    enquiryCategory: 'machinery',
+      'Custom cutting dies manufactured by Om Thermoformer. Technical Specifications Available on Request.',
+    image: IMAGES.machCuttingDies,
+    ctaLabel: 'Request Die Enquiry',
+    enquiryCategory: 'custom-dies',
   },
   {
-    id: 'cutting-and-sealing-dies',
-    badge: '08 · Custom Tooling',
-    title: 'Cutting and Sealing Dies',
+    id: 'roller-cutting-dies',
+    badge: '09 · Cutting Dies',
+    title: 'ROLLER CUTTING DIES',
     description:
-      'Custom-engineered aluminum forming molds, steel-rule cutting dies, and blister sealing fixtures crafted to match your exact multi-cavity tray pockets, rod holders, and contoured blister designs. Technical Specifications Available on Request.',
-    image: IMAGES.machCuttingDies,
-    ctaLabel: 'Request Tooling Enquiry',
+      'Roller cutting dies manufactured by Om Thermoformer. Technical Specifications Available on Request.',
+    image: '',
+    ctaLabel: 'Request Die Enquiry',
     enquiryCategory: 'custom-dies',
   },
 ];
 
-export const RAW_MATERIALS: RawMaterialItem[] = [
+export interface DieCategoryItem {
+  id: string;
+  name: string;
+  badge: string;
+  description: string;
+  image: string;
+}
+
+export const DIE_CATEGORIES: DieCategoryItem[] = [
   {
-    id: 'pvc-sheets-rolls',
-    badge: 'Rigid Film',
-    title: 'PVC Sheets and Rolls',
+    id: 'cutting-dies',
+    name: 'CUTTING DIES',
+    badge: 'Custom Die Manufacturing',
     description:
-      'Rigid polyvinyl chloride sheets and jumbo rolls offering dependable formability, dimensional stability, and crisp die-cutting performance.',
-    applications:
-      'Blister packaging, retail clamshells, hardware packs, and industrial component trays.',
-    ctaLabel: 'Enquire for PVC',
-    image: IMAGES.matPvc,
+      'Custom cutting dies manufactured by Om Thermoformer according to customer requirements. Details available on request.',
+    image: IMAGES.machCuttingDies,
   },
   {
-    id: 'pet-sheets-rolls',
-    badge: 'Clear Polyester',
-    title: 'PET Sheets and Rolls',
+    id: 'roller-cutting-dies',
+    name: 'ROLLER CUTTING DIES',
+    badge: 'Roller Die Manufacturing',
     description:
-      'Durable polyethylene terephthalate sheets and rolls combining high transparency, impact resistance, and recyclability for demanding packaging lines.',
-    applications:
-      'Food packaging trays, retail display blisters, bakery containers, and consumer goods packaging.',
-    ctaLabel: 'Enquire for PET',
-    image: IMAGES.matPet,
-  },
-  {
-    id: 'apet-sheets',
-    badge: 'Optical Clarity',
-    title: 'APET Sheets',
-    description:
-      'Amorphous PET sheets delivering glass-like clarity, strong barrier properties, and consistent thickness for high-visibility thermoformed containers.',
-    applications:
-      'Clear food clamshells, cosmetic inserts, folding cartons, and premium retail blister packs.',
-    ctaLabel: 'Enquire for APET',
-    image: IMAGES.matApet,
-  },
-  {
-    id: 'hips-sheets',
-    badge: 'High Impact',
-    title: 'HIPS Sheets',
-    description:
-      'High-impact polystyrene sheets engineered for deep-draw vacuum forming, rigid structural trays, and smooth matte or glossy finishes.',
-    applications:
-      'Industrial handling trays, automotive part liners, dairy containers, and custom vacuum-formed housings.',
-    ctaLabel: 'Enquire for HIPS',
-    image: IMAGES.matHips,
+      'Roller cutting dies manufactured by Om Thermoformer for roller die cutting applications. Details available on request.',
+    image: '',
   },
 ];
 
@@ -640,7 +644,7 @@ export const INFRASTRUCTURE_ITEMS: InfrastructureItem[] = [
     title: 'Manufacturing Equipment',
     description:
       'Precision forming, holding, and steel-rule die cutting equipment maintained for repeatable part dimensions.',
-    image: IMAGES.machHoldingCutting,
+    image: IMAGES.machRollerCutting,
   },
   {
     id: 'quality-inspection',
@@ -760,26 +764,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     image: IMAGES.machHydraulicCutting,
   },
   {
-    id: 'gal-holding-cutting',
-    title: 'Holding & Cutting Machine',
-    shortTitle: 'Holding & Cutting Machine',
-    category: 'machinery',
-    categoryLabel: 'Machinery Images',
-    shortLabel: 'Machinery',
-    image: IMAGES.machHoldingCutting,
-  },
-  {
-    id: 'gal-blister-sealing',
-    title: 'Blister Heat Sealing Machine',
-    shortTitle: 'Heat Sealing Machine',
-    category: 'machinery',
-    categoryLabel: 'Machinery Images',
-    shortLabel: 'Machinery',
-    image: IMAGES.machBlisterSealing,
-  },
-  {
     id: 'gal-roller-cutting',
-    title: 'Roller Die Cutting Machine',
+    title: 'ROLLER DIE CUTTER & MACHINE',
     shortTitle: 'Roller Die Cutter',
     category: 'machinery',
     categoryLabel: 'Machinery Images',
@@ -864,17 +850,6 @@ export const VIDEO_ITEMS: VideoItem[] = [
     summary:
       'Precision steel-rule die cutting across stacked thermoformed blisters and rigid PVC trays with uniform beam pressure.',
     poster: IMAGES.machHydraulicCutting,
-  },
-  {
-    id: 'vid-holding-cutting',
-    title: 'Holding & Cutting Operation',
-    group: 'machinery',
-    categoryLabel: 'Machinery Video',
-    shortLabel: 'Machinery',
-    duration: '01:36',
-    summary:
-      'Combined pneumatic clamping and trimming alignment workflow designed to prevent shift during edge cutting.',
-    poster: IMAGES.machHoldingCutting,
   },
   {
     id: 'vid-sheet-heating-forming',

@@ -48,7 +48,7 @@ export const ROUTE_TO_PATH: Record<PageRoute, string> = {
   [PageRoute.ABOUT]: '/about-us',
   [PageRoute.PRODUCTS]: '/products',
   [PageRoute.MACHINERY]: '/machinery',
-  [PageRoute.RAW_MATERIALS]: '/raw-materials',
+  [PageRoute.DIE_MANUFACTURING]: '/die-manufacturing',
   [PageRoute.PACKAGING_SOLUTIONS]: '/packaging-solutions',
   [PageRoute.INFRASTRUCTURE]: '/infrastructure',
   [PageRoute.GALLERY]: '/gallery',

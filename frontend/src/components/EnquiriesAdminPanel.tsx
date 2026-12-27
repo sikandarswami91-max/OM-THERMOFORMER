@@ -29,7 +29,7 @@ const STATUS_STYLES: Record<EnquiryStatus, string> = {
 const CATEGORY_LABELS: Record<string, string> = {
   packaging: 'Packaging Products',
   machinery: 'Thermoforming Machinery',
-  'raw-materials': 'Raw Materials',
+  'raw-materials': 'Legacy Enquiry',
   'custom-dies': 'Cutting & Sealing Dies',
   general: 'General Enquiry',
 };

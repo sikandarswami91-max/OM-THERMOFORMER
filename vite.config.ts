@@ -8,12 +8,8 @@ const PUBLIC_SEO_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/about-us', priority: '0.8', changefreq: 'monthly' },
   { path: '/products', priority: '0.9', changefreq: 'weekly' },
-  { path: '/machinery', priority: '0.9', changefreq: 'weekly' },
-  { path: '/raw-materials', priority: '0.8', changefreq: 'monthly' },
-  { path: '/packaging-solutions', priority: '0.8', changefreq: 'monthly' },
-  { path: '/infrastructure', priority: '0.7', changefreq: 'monthly' },
+  { path: '/die-manufacturing', priority: '0.9', changefreq: 'weekly' },
   { path: '/gallery', priority: '0.7', changefreq: 'monthly' },
-  { path: '/video-showcase', priority: '0.6', changefreq: 'monthly' },
   { path: '/contact-us', priority: '0.9', changefreq: 'monthly' },
 ];
 

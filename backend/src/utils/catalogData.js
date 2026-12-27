@@ -1,8 +1,28 @@
 /**
- * Verified product and machinery catalog for OM THERMOFORMER.
- * No invented technical specs, capacities, certifications, or achievements.
+ * Verified product, machine, and cutting die catalog for Om Thermoformer.
+ * No invented technical specs, capacities, certifications, or prices.
  */
 export const VERIFIED_PRODUCTS = [
+  {
+    slug: 'cutting-dies',
+    name: 'CUTTING DIES',
+    category: 'Cutting Dies',
+    description:
+      'Custom cutting dies manufactured by Om Thermoformer for accurate trimming and die-cutting requirements.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'custom-dies',
+    isActive: true,
+  },
+  {
+    slug: 'roller-cutting-dies',
+    name: 'ROLLER CUTTING DIES',
+    category: 'Cutting Dies',
+    description:
+      'Roller cutting dies manufactured by Om Thermoformer for roller die cutting applications.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'custom-dies',
+    isActive: true,
+  },
   {
     slug: 'blister-packaging',
     name: 'Blister Packaging',
@@ -38,7 +58,7 @@ export const VERIFIED_PRODUCTS = [
     name: 'Thermoformed Trays',
     category: 'Packaging Products',
     description:
-      'Multi-cavity thermoformed handling trays formed across PVC, PET, APET, and HIPS thermoplastic sheets.',
+      'Multi-cavity thermoformed handling trays for organized packaging and transit protection.',
     specifications: 'Technical Specifications Available on Request',
     enquiryCategory: 'packaging',
     isActive: true,
@@ -83,73 +103,33 @@ export const VERIFIED_PRODUCTS = [
     enquiryCategory: 'packaging',
     isActive: true,
   },
-  {
-    slug: 'hardware-and-rod-blister-trays',
-    name: 'Hardware & Rod Blister Insert Trays',
-    category: 'Packaging Products',
-    description:
-      'Clear custom-formed insert trays engineered to hold cylindrical metal rods, shafts, and industrial hardware firmly in place.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'packaging',
-    isActive: true,
-  },
-  {
-    slug: 'multi-cavity-trays-and-strip-blisters',
-    name: 'Multi-Cavity Trays & Long Strip Blisters',
-    category: 'Packaging Products',
-    description:
-      'Round-pocket grid trays, shaped clear component trays, and slim hanging strip blisters for narrow tools and hardware kits.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'packaging',
-    isActive: true,
-  },
-  {
-    slug: 'deep-drawn-blister-covers',
-    name: 'Deep-Drawn Blister Covers & Domes',
-    category: 'Packaging Products',
-    description:
-      'Contoured tool/handle blister shells and tall clear rectangular blister domes with flanged edges for retail display and protection.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'packaging',
-    isActive: true,
-  },
-  {
-    slug: 'pharma-blister-trays',
-    name: 'Pharmaceutical Blister & Ampoule Trays',
-    category: 'Packaging Products',
-    description:
-      'Crystal-clear rigid PVC and PET cavity trays engineered to hold glass vials, ampoules, syringes, and medical blister strips.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'packaging',
-    isActive: true,
-  },
-  {
-    slug: 'esd-anti-static-trays',
-    name: 'ESD Anti-Static Electronics Trays',
-    category: 'Packaging Products',
-    description:
-      'Matte black conductive anti-static vacuum-formed trays built for safe handling and stacking of PCBs and electronic assemblies.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'packaging',
-    isActive: true,
-  },
-  {
-    slug: 'retail-clamshell-packs',
-    name: 'Retail Hinged Clamshell Packs',
-    category: 'Packaging Products',
-    description:
-      'High-clarity hinged APET clamshell blister boxes with snap-fit locks and hanging euro-slots for FMCG and retail display.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'packaging',
-    isActive: true,
-  },
 ];
 
 export const VERIFIED_MACHINES = [
   {
+    slug: 'roller-die-cutter-and-machine',
+    name: 'ROLLER DIE CUTTER & MACHINE',
+    category: 'Machines',
+    description:
+      'Roller die cutter and machine manufactured by Om Thermoformer for clean die-cutting workflows.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'machinery',
+    isActive: true,
+  },
+  {
+    slug: '2-roller-cutting-machine',
+    name: '2 ROLLER CUTTING MACHINE',
+    category: 'Machines',
+    description:
+      '2 roller cutting machine manufactured by Om Thermoformer. Technical specifications available on request.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'machinery',
+    isActive: true,
+  },
+  {
     slug: 'vacuum-forming-machine',
     name: 'Vacuum Forming Machine',
-    category: 'Thermoforming Machinery',
+    category: 'Machines',
     description:
       'Industrial vacuum forming system for shaping rigid thermoplastic sheets into trays, blisters, and protective covers.',
     specifications: 'Technical Specifications Available on Request',
@@ -157,31 +137,11 @@ export const VERIFIED_MACHINES = [
     isActive: true,
   },
   {
-    slug: 'hydraulic-cutting-machine',
-    name: 'Hydraulic Cutting Machine',
-    category: 'Thermoforming Machinery',
-    description:
-      'Heavy-duty hydraulic beam press engineered for clean die cutting of formed trays, blisters, and sheets.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'machinery',
-    isActive: true,
-  },
-  {
-    slug: 'holding-and-cutting-machine',
-    name: 'Holding & Cutting Machine',
-    category: 'Thermoforming Machinery',
-    description:
-      'Combined clamping and trimming unit designed to maintain sheet alignment for accurate edge cutting.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'machinery',
-    isActive: true,
-  },
-  {
     slug: 'blister-forming-machine',
     name: 'Blister Forming Machine',
-    category: 'Thermoforming Machinery',
+    category: 'Machines',
     description:
-      'Dedicated blister forming equipment built to manufacture clear hardware and rod insert trays, long strip blister sleeves, and contoured retail blister covers across PVC, PET, and APET films.',
+      'Dedicated blister forming equipment built to manufacture clear insert trays and retail blister covers.',
     specifications: 'Technical Specifications Available on Request',
     enquiryCategory: 'machinery',
     isActive: true,
@@ -189,9 +149,19 @@ export const VERIFIED_MACHINES = [
   {
     slug: 'thermoforming-machine',
     name: 'Thermoforming Machine',
-    category: 'Thermoforming Machinery',
+    category: 'Machines',
     description:
-      'Continuous roll-fed thermoforming line for repeatable production of round-pocket grid trays, multi-cavity assortment trays, kit inserts, and food packaging containers across PVC, PET, APET, and HIPS.',
+      'Continuous roll-fed thermoforming line for repeatable production of multi-cavity trays and packaging containers.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'machinery',
+    isActive: true,
+  },
+  {
+    slug: 'hydraulic-cutting-machine',
+    name: 'Hydraulic Cutting Machine',
+    category: 'Machines',
+    description:
+      'Heavy-duty hydraulic beam press engineered for clean die cutting of formed trays and blisters.',
     specifications: 'Technical Specifications Available on Request',
     enquiryCategory: 'machinery',
     isActive: true,
@@ -199,31 +169,11 @@ export const VERIFIED_MACHINES = [
   {
     slug: 'blister-heat-sealing-machine',
     name: 'Blister Heat Sealing Machine',
-    category: 'Thermoforming Machinery',
+    category: 'Machines',
     description:
-      'Rotary pneumatic press engineered to heat-seal clear PVC and PET blister shells securely onto printed cardboard backing cards.',
+      'Rotary pneumatic press engineered to heat-seal clear blister shells securely onto printed cardboard backing cards.',
     specifications: 'Technical Specifications Available on Request',
     enquiryCategory: 'machinery',
-    isActive: true,
-  },
-  {
-    slug: 'roller-die-cutting-machine',
-    name: 'Roller Die Cutting Machine',
-    category: 'Thermoforming Machinery',
-    description:
-      'Heavy-duty twin chrome roller die cutting machine for clean, smooth trimming of formed blister and tray sheets.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'machinery',
-    isActive: true,
-  },
-  {
-    slug: 'cutting-and-sealing-dies',
-    name: 'Cutting & Sealing Dies',
-    category: 'Custom Tooling',
-    description:
-      'Custom aluminum forming molds, steel-rule cutting dies, and blister sealing tooling matched to exact cavity layouts.',
-    specifications: 'Technical Specifications Available on Request',
-    enquiryCategory: 'custom-dies',
     isActive: true,
   },
 ];

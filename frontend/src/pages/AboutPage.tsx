@@ -11,7 +11,7 @@ const CAPABILITIES = [
     Icon: Factory,
     title: 'Machinery Supply',
     description:
-      'Vacuum forming, thermoforming, hydraulic cutting, holding and cutting units, and cutting/sealing dies.',
+      'Roller die cutter & machine, 2 roller cutting machine, vacuum forming, blister forming, and hydraulic cutting machines.',
   },
   {
     num: '02',
@@ -156,14 +156,14 @@ export function AboutPage({ onBack, backLabel }: AboutPageProps) {
               </div>
               <div className="gold-border-card p-5 rounded-sm bg-white">
                 <h3 className="font-headline text-base font-bold text-navy pb-2 mb-3 border-b border-outline-variant">
-                  Thermoforming Machinery
+                  Machines &amp; Cutting Dies
                 </h3>
                 <ul className="flex flex-col gap-2 text-[14px] leading-[20px] text-on-surface-variant">
-                  <li>Vacuum Forming Machine</li>
-                  <li>Thermoforming Machine</li>
-                  <li>Hydraulic Cutting Machine</li>
-                  <li>Holding &amp; Cutting Machine</li>
-                  <li>Cutting &amp; Sealing Dies</li>
+                  <li>ROLLER DIE CUTTER &amp; MACHINE</li>
+                  <li>2 ROLLER CUTTING MACHINE</li>
+                  <li>CUTTING DIES</li>
+                  <li>ROLLER CUTTING DIES</li>
+                  <li>Vacuum &amp; Blister Forming Machines</li>
                 </ul>
               </div>
             </div>

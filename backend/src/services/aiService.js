@@ -9,9 +9,6 @@ const DEFAULT_GEMINI_MODEL = 'gemini-2.0-flash';
 const GEMINI_TIMEOUT_MS = 10_000;
 const SUMMARY_TIMEOUT_MS = 8_000;
 
-const RAW_MATERIALS_SUMMARY =
-  'PVC, PET, APET, and HIPS thermoplastic sheets and rolls (technical specifications available on request).';
-
 const STOP_WORDS = new Set([
   'the',
   'and',
@@ -193,16 +190,17 @@ function buildCatalogContextText(catalog, company) {
 
   return [
     `COMPANY: ${company.name}`,
-    `CONTACT PERSON: ${company.proprietor}`,
-    `DIRECT CALL: 9971990101`,
-    `WHATSAPP / PHONE: ${company.phoneDisplay}`,
+    `GSTIN: ${company.gstin || '06OLPPS8333N1ZU'}`,
+    `BUSINESS HOURS: ${company.businessHours || 'Open 24 Hours / 7 Days'}`,
+    `PRIMARY CALL / WHATSAPP: 9971990101`,
+    `ADDITIONAL CONTACT: ${company.secondaryPhoneDisplay || '+91 8328319378'}`,
+    `EMAIL: ${company.email}`,
     `ADDRESS: ${company.address}`,
-    `RAW MATERIALS: ${RAW_MATERIALS_SUMMARY}`,
     '',
-    'VERIFIED PACKAGING PRODUCTS:',
+    'VERIFIED PACKAGING PRODUCTS & CUTTING DIES:',
     productLines,
     '',
-    'VERIFIED MACHINERY & TOOLING:',
+    'VERIFIED MACHINES:',
     machineLines,
   ].join('\n');
 }

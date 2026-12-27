@@ -11,15 +11,11 @@ interface HeaderProps {
 
 const PRIMARY_NAV_ITEMS: { label: string; route: PageRoute }[] = [
   { label: 'Home', route: PageRoute.HOME },
-  { label: 'About', route: PageRoute.ABOUT },
-  { label: 'Products', route: PageRoute.PRODUCTS },
-  { label: 'Machinery', route: PageRoute.MACHINERY },
-  { label: 'Materials', route: PageRoute.RAW_MATERIALS },
-  { label: 'Solutions', route: PageRoute.PACKAGING_SOLUTIONS },
-  { label: 'Infrastructure', route: PageRoute.INFRASTRUCTURE },
+  { label: 'About Us', route: PageRoute.ABOUT },
+  { label: 'Products & Machines', route: PageRoute.PRODUCTS },
+  { label: 'Die Manufacturing', route: PageRoute.DIE_MANUFACTURING },
   { label: 'Gallery', route: PageRoute.GALLERY },
-  { label: 'Videos', route: PageRoute.VIDEO_SHOWCASE },
-  { label: 'Contact', route: PageRoute.CONTACT },
+  { label: 'Contact Us', route: PageRoute.CONTACT },
 ];
 
 export function Header({ activeRoute, onNavigate }: HeaderProps) {

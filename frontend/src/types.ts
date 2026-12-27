@@ -3,7 +3,7 @@ export enum PageRoute {
   ABOUT = 'about-us',
   PRODUCTS = 'products',
   MACHINERY = 'machinery',
-  RAW_MATERIALS = 'raw-materials',
+  DIE_MANUFACTURING = 'die-manufacturing',
   PACKAGING_SOLUTIONS = 'packaging-solutions',
   INFRASTRUCTURE = 'infrastructure',
   GALLERY = 'gallery',
@@ -35,7 +35,7 @@ export interface EnquiryPrefill {
 export interface CatalogueItem {
   id: string;
   name: string;
-  category: 'packaging' | 'machinery';
+  category: 'packaging' | 'machinery' | 'dies';
   categoryLabel: string;
   shortDesc: string;
   fullDesc: string;
