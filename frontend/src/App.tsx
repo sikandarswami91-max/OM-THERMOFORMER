@@ -16,7 +16,6 @@ import { SeoHead } from './components/SeoHead';
 import { resolveLocationToRoute, routeToPath } from './config/siteConfig';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-import { DieManufacturingPage } from './pages/DieManufacturingPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { InfrastructurePage } from './pages/InfrastructurePage';
@@ -34,15 +33,14 @@ function readInitialRoute(): PageRoute | null {
 
 const ROUTE_LABELS: Record<PageRoute, string> = {
   [PageRoute.HOME]: 'Home',
-  [PageRoute.ABOUT]: 'About Us',
-  [PageRoute.PRODUCTS]: 'Products & Machines',
+  [PageRoute.ABOUT]: 'About',
+  [PageRoute.PRODUCTS]: 'Products',
   [PageRoute.MACHINERY]: 'Machinery',
-  [PageRoute.DIE_MANUFACTURING]: 'Die Manufacturing',
   [PageRoute.PACKAGING_SOLUTIONS]: 'Solutions',
   [PageRoute.INFRASTRUCTURE]: 'Infrastructure',
   [PageRoute.GALLERY]: 'Gallery',
   [PageRoute.VIDEO_SHOWCASE]: 'Videos',
-  [PageRoute.CONTACT]: 'Contact Us',
+  [PageRoute.CONTACT]: 'Contact',
 };
 
 export default function App() {
@@ -145,13 +143,6 @@ export default function App() {
         return (
           <MachineryPage
             onNavigate={handleNavigate}
-            onBack={handleBack}
-            backLabel={backLabel}
-          />
-        );
-      case PageRoute.DIE_MANUFACTURING:
-        return (
-          <DieManufacturingPage
             onBack={handleBack}
             backLabel={backLabel}
           />

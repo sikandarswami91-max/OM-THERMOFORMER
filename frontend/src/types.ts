@@ -3,7 +3,6 @@ export enum PageRoute {
   ABOUT = 'about-us',
   PRODUCTS = 'products',
   MACHINERY = 'machinery',
-  DIE_MANUFACTURING = 'die-manufacturing',
   PACKAGING_SOLUTIONS = 'packaging-solutions',
   INFRASTRUCTURE = 'infrastructure',
   GALLERY = 'gallery',

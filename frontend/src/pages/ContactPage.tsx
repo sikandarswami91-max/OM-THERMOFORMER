@@ -1,11 +1,9 @@
 import {
   Building2,
-  Clock,
-  FileCheck2,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
+  User,
 } from 'lucide-react';
 import { EnquiriesAdminPanel } from '../components/EnquiriesAdminPanel';
 import { EnquiryForm } from '../components/EnquiryForm';
@@ -27,6 +25,7 @@ export function ContactPage({
   onBack,
   backLabel,
 }: ContactPageProps) {
+
   return (
     <div className="bg-surface overflow-x-clip">
       <PageBanner
@@ -35,7 +34,7 @@ export function ContactPage({
         backLabel={backLabel}
         kicker="Get In Touch"
         title="Contact Us & Business Enquiry"
-        description="Submit your machines or cutting dies enquiry below, or reach Om Thermoformer directly via phone, WhatsApp, or email."
+        description="Submit your machinery, packaging product, or raw material enquiry below, or reach out directly via phone or WhatsApp."
       />
 
       <section id="enquiry-form" className="py-16 lg:py-24 bg-grad-blue-white">
@@ -49,7 +48,8 @@ export function ContactPage({
               Customer Enquiry Form
             </h2>
             <p className="text-[13px] leading-[20px] text-on-surface-variant mb-6">
-              Complete the fields below to request pricing or details for machines and cutting dies.
+              Complete the fields below to request pricing, tooling consultation, or material
+              availability.
             </p>
 
             <EnquiryForm prefill={prefill} onClearPrefill={onClearPrefill} />
@@ -73,27 +73,25 @@ export function ContactPage({
                     <Building2 className="w-5 h-5 text-gold-light mt-0.5 shrink-0" aria-hidden="true" />
                     <div>
                       <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container">
-                        Business Name
+                        Company
                       </span>
                       <span className="font-semibold text-white">{COMPANY_INFO.name}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <FileCheck2 className="w-5 h-5 text-gold-light mt-0.5 shrink-0" aria-hidden="true" />
+                    <User className="w-5 h-5 text-gold-light mt-0.5 shrink-0" aria-hidden="true" />
                     <div>
                       <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container">
-                        GSTIN
+                        Contact Person
                       </span>
-                      <span className="font-mono font-semibold text-gold-light">
-                        {COMPANY_INFO.gstin}
-                      </span>
+                      <span className="text-white">{COMPANY_INFO.contactPerson}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-gold-light mt-0.5 shrink-0" aria-hidden="true" />
                     <div className="flex flex-col gap-1.5 min-w-0">
                       <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container">
-                        Primary Call &amp; WhatsApp
+                        Direct Call
                       </span>
                       <a
                         href={COMPANY_INFO.directCallHref}
@@ -101,26 +99,15 @@ export function ContactPage({
                       >
                         <span>{COMPANY_INFO.directCallDisplay}</span>
                       </a>
-                      <div className="flex flex-wrap gap-2 pt-0.5">
-                        <a
-                          href={COMPANY_INFO.directCallHref}
-                          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-grad-gold text-navy font-label text-xs font-bold uppercase tracking-wider border border-gold-deep btn-shimmer"
-                        >
-                          <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Call Now</span>
-                        </a>
-                        <a
-                          href={COMPANY_INFO.whatsappHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-success text-white font-label text-xs font-bold uppercase tracking-wider hover:bg-success-hover transition-colors"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>WhatsApp</span>
-                        </a>
-                      </div>
+                      <a
+                        href={COMPANY_INFO.directCallHref}
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-sm bg-grad-gold text-navy font-label text-xs font-bold uppercase tracking-wider border border-gold-deep btn-shimmer w-fit"
+                      >
+                        <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Call Now</span>
+                      </a>
                       <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container pt-1">
-                        Additional Contact Number
+                        Additional Contact
                       </span>
                       <a
                         href={COMPANY_INFO.secondaryPhoneHref}
@@ -128,6 +115,16 @@ export function ContactPage({
                       >
                         {COMPANY_INFO.secondaryPhoneDisplay}
                       </a>
+                      <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container pt-1">
+                        GSTIN
+                      </span>
+                      <span className="font-mono text-gold-light font-semibold">
+                        {COMPANY_INFO.gstin}
+                      </span>
+                      <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container pt-1">
+                        Business Hours
+                      </span>
+                      <span className="text-white font-medium">{COMPANY_INFO.businessHours}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -142,15 +139,6 @@ export function ContactPage({
                       >
                         {COMPANY_INFO.email}
                       </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-gold-light mt-0.5 shrink-0" aria-hidden="true" />
-                    <div>
-                      <span className="block font-mono text-[11px] uppercase tracking-wider text-on-primary-container">
-                        Business Hours
-                      </span>
-                      <span className="font-semibold text-white">{COMPANY_INFO.businessHours}</span>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

@@ -1,4 +1,4 @@
-import { Clock, MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { PageRoute } from '../types';
 
@@ -20,7 +20,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <span className="w-11 h-11 sm:w-12 sm:h-12 bg-[#F5D800] p-1 rounded-sm border border-[#D4A700] flex items-center justify-center shrink-0">
               <img
                 src="/assets/om-logo.png"
-                alt="Om Thermoformer emblem"
+                alt="OM THERMOFORMER emblem"
                 className="w-full h-full object-contain"
               />
             </span>
@@ -42,20 +42,18 @@ export function Footer({ onNavigate }: FooterProps) {
           <p className="text-[13px] leading-[22px] text-on-primary-container max-w-sm">
             {COMPANY_INFO.footerSummary}
           </p>
-          <p className="text-[12px] font-mono text-gold-light">
-            GSTIN: <span className="font-semibold text-white">{COMPANY_INFO.gstin}</span>
-          </p>
         </div>
 
         <div className="lg:col-span-2 flex flex-col gap-2.5">
           <h3 className="font-mono text-xs font-medium text-gold-light uppercase tracking-wider mb-1">
-            Quick Links
+            Company
           </h3>
           {[
             { label: 'Home', route: PageRoute.HOME },
             { label: 'About Us', route: PageRoute.ABOUT },
+            { label: 'Infrastructure', route: PageRoute.INFRASTRUCTURE },
             { label: 'Gallery', route: PageRoute.GALLERY },
-            { label: 'Contact Us', route: PageRoute.CONTACT },
+            { label: 'Video Showcase', route: PageRoute.VIDEO_SHOWCASE },
           ].map((item) => (
             <button
               key={item.route}
@@ -70,11 +68,11 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="lg:col-span-3 flex flex-col gap-2.5">
           <h3 className="font-mono text-xs font-medium text-gold-light uppercase tracking-wider mb-1">
-            Products &amp; Dies
+            Offerings
           </h3>
           {[
-            { label: 'Products & Machines', route: PageRoute.PRODUCTS },
-            { label: 'Die Manufacturing', route: PageRoute.DIE_MANUFACTURING },
+            { label: 'Product Catalogue', route: PageRoute.PRODUCTS },
+            { label: 'Thermoforming Machinery', route: PageRoute.MACHINERY },
             { label: 'Packaging Solutions', route: PageRoute.PACKAGING_SOLUTIONS },
           ].map((item) => (
             <button
@@ -90,17 +88,17 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="lg:col-span-3 flex flex-col gap-2.5">
           <h3 className="font-mono text-xs font-medium text-gold-light uppercase tracking-wider mb-1">
-            Contact Us
+            Contact
           </h3>
           <p className="text-[13px] leading-[20px] text-white font-semibold">
-            {COMPANY_INFO.name}
+            {COMPANY_INFO.contactPerson}
           </p>
           <a
             href={COMPANY_INFO.directCallHref}
             className="inline-flex items-center gap-2 text-[13px] leading-[20px] text-gold-light hover:text-gold transition-colors font-mono font-semibold tabular-nums w-fit"
           >
             <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{COMPANY_INFO.directCallDisplay} (Call / WhatsApp)</span>
+            <span>{COMPANY_INFO.directCallDisplay}</span>
           </a>
           <a
             href={COMPANY_INFO.secondaryPhoneHref}
@@ -110,23 +108,16 @@ export function Footer({ onNavigate }: FooterProps) {
             <span>{COMPANY_INFO.secondaryPhoneDisplay}</span>
           </a>
           <a
-            href={COMPANY_INFO.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[13px] leading-[20px] text-[#86efac] hover:text-white transition-colors font-semibold w-fit"
-          >
-            <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Chat on WhatsApp</span>
-          </a>
-          <a
             href={COMPANY_INFO.emailHref}
             className="text-[13px] leading-[20px] text-on-primary-container hover:text-gold-light transition-colors w-fit break-all"
           >
             {COMPANY_INFO.email}
           </a>
-          <p className="inline-flex items-center gap-1.5 text-[12px] text-gold-light">
-            <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{COMPANY_INFO.businessHours}</span>
+          <p className="text-[12px] text-gold-light font-mono">
+            GSTIN: {COMPANY_INFO.gstin}
+          </p>
+          <p className="text-[12px] text-on-primary-container">
+            {COMPANY_INFO.businessHours}
           </p>
           <p className="text-[13px] leading-[20px] text-on-primary-container">
             {COMPANY_INFO.address}

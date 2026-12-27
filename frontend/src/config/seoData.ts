@@ -12,47 +12,39 @@ export interface PageSeoMeta {
 
 export const PAGE_SEO: Record<PageRoute, PageSeoMeta> = {
   [PageRoute.HOME]: {
-    title: 'Om Thermoformer | Machines & Cutting Dies, Faridabad',
+    title: 'OM THERMOFORMER | Thermoforming Machinery & Packaging',
     description:
-      'Om Thermoformer manufactures roller die cutter machines, 2 roller cutting machines, cutting dies, and roller cutting dies in Samaypur Colony, Faridabad (PIN 121004).',
+      'OM THERMOFORMER supplies thermoforming machinery, vacuum forming units, hydraulic cutting machines, PVC and PET trays, and sheet raw materials in Faridabad.',
     keywords:
-      'Om Thermoformer, roller die cutter machine, 2 roller cutting machine, cutting dies, roller cutting dies, Faridabad',
+      'OM THERMOFORMER, thermoforming machine manufacturer, vacuum forming machine manufacturer, hydraulic cutting machine, thermoformed packaging solutions',
     breadcrumbLabel: 'Home',
   },
   [PageRoute.ABOUT]: {
-    title: 'About Us | Om Thermoformer Faridabad',
+    title: 'About Us | OM THERMOFORMER Ballabgarh, Faridabad',
     description:
-      'Learn about Om Thermoformer (GSTIN: 06OLPPS8333N1ZU), manufacturer of machines and cutting dies in Samaypur Colony, Faridabad, Haryana.',
+      'Learn about OM THERMOFORMER, an industrial supplier of thermoforming machinery, formed plastic packaging, cutting dies, and thermoplastic sheets.',
     keywords:
-      'Om Thermoformer Faridabad, Samaypur Colony, cutting dies manufacturer, machine manufacturer Haryana',
+      'OM THERMOFORMER Faridabad, industrial thermoforming supplier, packaging partner Ballabgarh, cutting and sealing dies',
     breadcrumbLabel: 'About Us',
   },
   [PageRoute.PRODUCTS]: {
-    title: 'Products & Machines | Om Thermoformer',
+    title: 'Products Catalogue | Blister, PVC & PET Trays',
     description:
-      'Explore machines (ROLLER DIE CUTTER & MACHINE, 2 ROLLER CUTTING MACHINE) and cutting dies (CUTTING DIES, ROLLER CUTTING DIES) manufactured by Om Thermoformer.',
+      'Browse blister packaging, PVC trays, PET trays, food containers, industrial trays, and thermoforming machinery from OM THERMOFORMER.',
     keywords:
-      'ROLLER DIE CUTTER & MACHINE, 2 ROLLER CUTTING MACHINE, CUTTING DIES, ROLLER CUTTING DIES, Om Thermoformer',
-    breadcrumbLabel: 'Products & Machines',
+      'PVC tray manufacturer, PET tray manufacturer, blister packaging, thermoformed trays, food packaging trays',
+    breadcrumbLabel: 'Products',
   },
   [PageRoute.MACHINERY]: {
-    title: 'Machines | Om Thermoformer Faridabad',
+    title: 'Thermoforming Machinery & Dies | Om Thermoformer',
     description:
-      'Industrial machines manufactured by Om Thermoformer including roller die cutter & machine, 2 roller cutting machine, vacuum forming, and hydraulic cutting machines.',
+      'Explore roller die cutter & machine, 2 roller cutting machine, vacuum forming machines, hydraulic cutting machines, cutting dies, and roller cutting dies.',
     keywords:
-      'roller die cutter machine, 2 roller cutting machine, vacuum forming machine, hydraulic cutting machine',
-    breadcrumbLabel: 'Machines',
-  },
-  [PageRoute.DIE_MANUFACTURING]: {
-    title: 'Die Manufacturing | Cutting & Roller Cutting Dies',
-    description:
-      'Om Thermoformer manufactures custom cutting dies and roller cutting dies alongside machines in Faridabad, Haryana.',
-    keywords:
-      'die manufacturing Faridabad, cutting dies, roller cutting dies, Om Thermoformer',
-    breadcrumbLabel: 'Die Manufacturing',
+      'roller die cutter machine, 2 roller cutting machine, vacuum forming machine, hydraulic cutting machine, cutting dies, roller cutting dies',
+    breadcrumbLabel: 'Machinery',
   },
   [PageRoute.PACKAGING_SOLUTIONS]: {
-    title: 'Thermoformed Packaging Solutions | Om Thermoformer',
+    title: 'Thermoformed Packaging Solutions | OM THERMOFORMER',
     description:
       'Application-focused thermoformed packaging for retail display, food presentation, industrial transit protection, and custom cavity tooling.',
     keywords:
@@ -60,51 +52,51 @@ export const PAGE_SEO: Record<PageRoute, PageSeoMeta> = {
     breadcrumbLabel: 'Packaging Solutions',
   },
   [PageRoute.INFRASTRUCTURE]: {
-    title: 'Infrastructure & Facility Zones | Om Thermoformer',
+    title: 'Infrastructure & Facility Zones | OM THERMOFORMER',
     description:
-      'Overview of operational zones at Om Thermoformer in Samaypur Colony, Faridabad.',
+      'Overview of operational zones for thermoforming machinery, sheet forming, equipment assembly, quality checks, and raw material handling.',
     keywords:
-      'Om Thermoformer infrastructure, thermoforming facility Faridabad',
+      'OM THERMOFORMER infrastructure, thermoforming facility Faridabad, industrial packaging zones',
     breadcrumbLabel: 'Infrastructure',
   },
   [PageRoute.GALLERY]: {
-    title: 'Gallery | Om Thermoformer Faridabad',
+    title: 'Industrial & Product Gallery | OM THERMOFORMER',
     description:
-      'View machines, cutting dies, blister packaging, and industrial visuals from Om Thermoformer in Faridabad.',
+      'View machinery, blister packaging, PVC and PET trays, and industrial reference visuals from OM THERMOFORMER in Ballabgarh, Faridabad.',
     keywords:
-      'Om Thermoformer gallery, cutting dies photos, roller die cutting machine photos',
+      'thermoforming machine photos, blister tray gallery, PVC PET tray images, OM THERMOFORMER gallery',
     breadcrumbLabel: 'Gallery',
   },
   [PageRoute.VIDEO_SHOWCASE]: {
-    title: 'Machinery & Packaging Videos | Om Thermoformer',
+    title: 'Machinery & Packaging Videos | OM THERMOFORMER',
     description:
-      'Watch machinery overviews and packaging product showcases from Om Thermoformer.',
+      'Watch thermoforming machinery overviews, vacuum forming workflow demonstrations, and blister packaging product showcases from OM THERMOFORMER.',
     keywords:
-      'Om Thermoformer videos, thermoforming machine video, blister packaging showcase',
+      'thermoforming machine video, vacuum forming demo, blister packaging showcase',
     breadcrumbLabel: 'Video Showcase',
   },
   [PageRoute.CONTACT]: {
-    title: 'Contact Us | Om Thermoformer Faridabad (24/7)',
+    title: 'Contact & Enquiry | OM THERMOFORMER Faridabad',
     description:
-      'Contact Om Thermoformer at Plot No. 123, Samaypur Colony, Faridabad - 121004. Call/WhatsApp 9971990101 or 8328319378. Email: omthermoformers2017@gmail.com.',
+      'Contact OM THERMOFORMER in Ballabgarh, Faridabad for thermoforming machinery, PVC and PET trays, custom dies, or sheet material quotations.',
     keywords:
-      'contact Om Thermoformer, 9971990101, 8328319378, omthermoformers2017@gmail.com, Faridabad',
+      'contact OM THERMOFORMER, thermoforming enquiry Faridabad, packaging quote Ballabgarh',
     breadcrumbLabel: 'Contact Us',
   },
 };
 
 export const NOT_FOUND_SEO: PageSeoMeta = {
-  title: 'Page Not Found (404) | Om Thermoformer',
+  title: 'Page Not Found (404) | OM THERMOFORMER',
   description:
-    'The requested page could not be found. Browse Om Thermoformer machines, cutting dies, or contact details.',
-  keywords: 'Om Thermoformer',
+    'The requested page could not be found. Browse OM THERMOFORMER thermoforming machinery, packaging products, or contact details.',
+  keywords: 'OM THERMOFORMER',
   breadcrumbLabel: 'Not Found',
   robots: 'noindex, nofollow',
 };
 
 /**
- * Builds accurate Schema.org JSON-LD structured data using verified GST & business facts only.
- * No invented ratings, reviews, certifications, or pricing claims.
+ * Builds accurate Schema.org JSON-LD structured data using verified company facts only.
+ * No invented ratings, certifications, pricing, or manufacturing experience claims.
  */
 export function buildStructuredData(route: PageRoute | null): Record<string, unknown> {
   const origin = getCanonicalOrigin();
@@ -127,7 +119,6 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
     '@id': siteId,
     name: COMPANY_INFO.name,
     url: origin || undefined,
-    taxID: COMPANY_INFO.gstin,
     logo: {
       '@type': 'ImageObject',
       url: logoUrl,
@@ -135,6 +126,7 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
       height: 256,
     },
     email: COMPANY_INFO.email,
+    taxID: COMPANY_INFO.gstin,
     telephone: `+91${COMPANY_INFO.directCallDisplay}`,
     contactPoint: [
       {
@@ -210,13 +202,50 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
     });
   }
 
-  if (route === PageRoute.PRODUCTS || route === PageRoute.MACHINERY) {
+  if (route === PageRoute.PRODUCTS) {
     graph.push({
       '@type': 'ItemList',
-      name: 'Om Thermoformer Machines & Cutting Dies',
+      name: 'OM THERMOFORMER Packaging Products',
+      itemListElement: [
+        'Blister Packaging',
+        'PVC Products',
+        'PET Products',
+        'Thermoformed Trays',
+        'Food Packaging',
+        'Pharmaceutical Packaging',
+        'Industrial Packaging',
+        'Custom Thermoformed Products',
+        'Hardware & Rod Blister Insert Trays',
+        'Multi-Cavity Trays & Long Strip Blisters',
+        'Deep-Drawn Blister Covers & Domes',
+        'Pharmaceutical Blister & Ampoule Trays',
+        'ESD Anti-Static Electronics Trays',
+        'Retail Hinged Clamshell Packs',
+      ].map((name, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Product',
+          name,
+          brand: { '@type': 'Brand', name: COMPANY_INFO.name },
+          description: `${name} supplied by OM THERMOFORMER. Technical specifications available on request.`,
+        },
+      })),
+    });
+  }
+
+  if (route === PageRoute.MACHINERY) {
+    graph.push({
+      '@type': 'ItemList',
+      name: 'OM THERMOFORMER Machinery & Tooling',
       itemListElement: [
         'ROLLER DIE CUTTER & MACHINE',
         '2 ROLLER CUTTING MACHINE',
+        'Vacuum Forming Machine',
+        'Blister Forming Machine',
+        'Thermoforming Machine',
+        'Hydraulic Cutting Machine',
+        'Blister Heat Sealing Machine',
         'CUTTING DIES',
         'ROLLER CUTTING DIES',
       ].map((name, idx) => ({
@@ -226,24 +255,7 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
           '@type': 'Product',
           name,
           brand: { '@type': 'Brand', name: COMPANY_INFO.name },
-          description: `${name} manufactured by ${COMPANY_INFO.name}. Details available on request.`,
-        },
-      })),
-    });
-  }
-
-  if (route === PageRoute.DIE_MANUFACTURING) {
-    graph.push({
-      '@type': 'ItemList',
-      name: 'Om Thermoformer Cutting Dies',
-      itemListElement: ['CUTTING DIES', 'ROLLER CUTTING DIES'].map((name, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: {
-          '@type': 'Product',
-          name,
-          brand: { '@type': 'Brand', name: COMPANY_INFO.name },
-          description: `${name} manufactured by ${COMPANY_INFO.name}. Details available on request.`,
+          description: `${name} supplied by OM THERMOFORMER. Technical specifications available on request.`,
         },
       })),
     });
