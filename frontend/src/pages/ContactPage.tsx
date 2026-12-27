@@ -154,45 +154,32 @@ export function ContactPage({
               </div>
             </div>
 
-            {/* Architectural Location Card */}
-            <div className="gold-border-card relative bg-white rounded-sm overflow-hidden flex-1 min-h-[260px] flex flex-col items-center justify-center p-6 text-center gap-3">
-              <svg
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full pointer-events-none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                    <path
-                      d="M 32 0 L 0 0 0 32"
-                      fill="none"
-                      stroke="#eaf2fa"
-                      strokeWidth="1"
-                    />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#map-grid)" />
-              </svg>
-
-              <div className="relative flex flex-col items-center gap-2.5 bg-white border border-gold rounded-sm px-6 py-5 max-w-xs shadow-md">
-                <div className="w-11 h-11 rounded-sm bg-grad-navy-royal text-gold-light flex items-center justify-center">
-                  <MapPin className="w-5 h-5" aria-hidden="true" />
+            {/* Google Maps Live Location Embed */}
+            <div className="gold-border-card bg-white rounded-sm overflow-hidden flex-1 flex flex-col border border-gold shadow-md">
+              <div className="w-full flex-1 min-h-[280px] sm:min-h-[320px] bg-light-blue">
+                <iframe
+                  title="Om Thermoformer Location Map"
+                  src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3512.1382010734733!2d77.28091787548942!3d28.324419075834896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDE5JzI3LjkiTiA3N8KwMTcnMDAuNiJF!5e0!3m2!1sen!2sin!4v1798394639189!5m2!1sen!2sin"
+                  className="w-full h-full min-h-[280px] sm:min-h-[320px] border-0 block"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <div className="px-4 py-3 bg-white border-t border-outline-variant flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-headline text-sm font-bold text-navy truncate">
+                    Samaypur Colony, Faridabad - 121004
+                  </p>
                 </div>
-                <h3 className="font-headline text-base font-bold text-navy">
-                  Samaypur Colony, Faridabad - 121004
-                </h3>
-                <p className="text-[13px] leading-[20px] text-on-surface-variant">
-                  {COMPANY_INFO.address}
-                </p>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    COMPANY_INFO.address
-                  )}`}
+                  href="https://www.google.com/maps/search/?api=1&query=28.324419,77.2835"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-grad-navy-royal text-white font-label text-xs font-semibold uppercase tracking-wider btn-shimmer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm bg-grad-navy-royal text-white font-label text-xs font-semibold uppercase tracking-wider btn-shimmer whitespace-nowrap shrink-0"
                 >
-                  <span>Open in Google Maps</span>
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Open in Maps</span>
                 </a>
               </div>
             </div>
