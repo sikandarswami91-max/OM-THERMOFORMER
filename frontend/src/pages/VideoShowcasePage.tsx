@@ -145,7 +145,7 @@ export function VideoShowcasePage({ onBack, backLabel }: VideoShowcasePageProps)
         </div>
       </section>
 
-      {/* Video Player Preview Modal */}
+      {/* Video Player Modal */}
       <Modal
         isOpen={Boolean(selectedVideo)}
         onClose={closeVideo}
@@ -155,55 +155,69 @@ export function VideoShowcasePage({ onBack, backLabel }: VideoShowcasePageProps)
       >
         {selectedVideo && (
           <div className="bg-surface">
-            <div className="bg-light-blue aspect-[16/9] overflow-hidden">
-              <SafeImage
-                src={selectedVideo.poster}
-                alt={selectedVideo.title}
-                className={`w-full h-full object-cover transition-transform duration-700 ${
-                  isPlaying ? 'scale-105' : 'scale-100'
-                }`}
-              />
-            </div>
-
-            <div className="bg-grad-navy-royal text-white px-6 py-4 flex flex-col gap-3">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={togglePlayback}
-                  aria-label={isPlaying ? 'Pause preview' : 'Play preview'}
-                  className="w-10 h-10 rounded-full bg-grad-gold text-navy flex items-center justify-center shrink-0 hover:scale-105 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            {selectedVideo.videoUrl ? (
+              <div className="bg-black aspect-[16/9] w-full overflow-hidden flex items-center justify-center">
+                <video
+                  key={selectedVideo.videoUrl}
+                  src={encodeURI(selectedVideo.videoUrl)}
+                  poster={encodeURI(selectedVideo.poster)}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full max-h-[70vh] object-contain"
                 >
-                  {isPlaying ? (
-                    <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
-                  ) : progress >= 100 ? (
-                    <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                  ) : (
-                    <Play className="w-4 h-4 fill-current ml-0.5" aria-hidden="true" />
-                  )}
-                </button>
-                <div className="flex-1 h-2 bg-primary-border rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-grad-gold transition-all duration-200 rounded-full"
-                    style={{ width: `${progress}%` }}
+                  Your browser does not support HTML5 video playback.
+                </video>
+              </div>
+            ) : (
+              <>
+                <div className="bg-light-blue aspect-[16/9] overflow-hidden">
+                  <SafeImage
+                    src={selectedVideo.poster}
+                    alt={selectedVideo.title}
+                    className={`w-full h-full object-cover transition-transform duration-700 ${
+                      isPlaying ? 'scale-105' : 'scale-100'
+                    }`}
                   />
                 </div>
-                <span className="font-mono text-xs text-gold-light tabular-nums shrink-0">
-                  {selectedVideo.duration}
-                </span>
-              </div>
-              <div className="flex flex-col gap-1">
-                <p className="font-headline text-sm font-bold text-white">
-                  {isPlaying ? 'Playing Preview Storyboard' : 'Storyboard Preview Ready'}
-                </p>
-                <p className="text-[13px] leading-[20px] text-on-primary-container">
-                  {selectedVideo.summary}
-                </p>
-              </div>
-            </div>
 
-            <div className="px-6 py-4 bg-mist text-[13px] text-on-surface-variant">
-              Hosted facility video streams (MP4 or YouTube/Vimeo embeds) can be connected directly
-              to this player when media files are ready.
+                <div className="bg-grad-navy-royal text-white px-6 py-4 flex flex-col gap-3">
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={togglePlayback}
+                      aria-label={isPlaying ? 'Pause preview' : 'Play preview'}
+                      className="w-10 h-10 rounded-full bg-grad-gold text-navy flex items-center justify-center shrink-0 hover:scale-105 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      {isPlaying ? (
+                        <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
+                      ) : progress >= 100 ? (
+                        <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                      ) : (
+                        <Play className="w-4 h-4 fill-current ml-0.5" aria-hidden="true" />
+                      )}
+                    </button>
+                    <div className="flex-1 h-2 bg-primary-border rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-grad-gold transition-all duration-200 rounded-full"
+                        style={{ width: `${progress}%` }}
+                      />
+                    </div>
+                    <span className="font-mono text-xs text-gold-light tabular-nums shrink-0">
+                      {selectedVideo.duration}
+                    </span>
+                  </div>
+                </div>
+              </>
+            )}
+
+            <div className="bg-grad-navy-royal text-white px-6 py-4 flex flex-col gap-1">
+              <p className="font-headline text-sm font-bold text-white">
+                {selectedVideo.videoUrl ? 'Original Machine Video' : 'Storyboard Preview Ready'}
+              </p>
+              <p className="text-[13px] leading-[20px] text-on-primary-container">
+                {selectedVideo.summary}
+              </p>
             </div>
           </div>
         )}

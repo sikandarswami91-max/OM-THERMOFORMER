@@ -101,6 +101,7 @@ export interface VideoItem {
   duration: string;
   summary: string;
   poster: string;
+  videoUrl?: string;
 }
 
 export interface EnquirySubmission {
