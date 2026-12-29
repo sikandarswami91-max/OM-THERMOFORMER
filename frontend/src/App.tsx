@@ -9,7 +9,6 @@ import { EnquiryProvider } from './context/EnquiryContext';
 import {
   PageTransition,
   PreloaderOverlay,
-  ScrollProgressBar,
 } from './components/MotionPrimitives';
 import { SeoHead } from './components/SeoHead';
 import { resolveLocationToRoute, routeToPath } from './config/siteConfig';
@@ -182,7 +181,6 @@ export default function App() {
         <Analytics route={activeRoute} />
         <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-background text-on-background">
           <PreloaderOverlay />
-          <ScrollProgressBar />
           <Header activeRoute={activeRoute ?? PageRoute.HOME} onNavigate={handleNavigate} />
           <main className="flex-1 w-full max-w-full overflow-x-clip">
             <AnimatePresence mode="wait">

@@ -1,30 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
-
-export function ScrollProgressBar() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[3px] origin-left z-50 pointer-events-none"
-      style={{
-        scaleX,
-        background: 'linear-gradient(90deg, #174a7e 0%, #2878c8 50%, #d4af37 82%, #f5e6b3 100%)',
-      }}
-    />
-  );
-}
 
 export function PreloaderOverlay() {
   const shouldReduceMotion = useReducedMotion();
