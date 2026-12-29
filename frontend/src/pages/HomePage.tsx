@@ -99,18 +99,30 @@ const COMMITMENTS = [
 
 const HOME_ORIGINAL_VIDEOS = [
   {
-    id: 'auto-vacuum',
-    label: 'Automatic Vacuum Forming',
-    title: 'Automatic Vacuum Forming Machine Video',
-    src: '/assets/images/Automatic vaccum forming machine video.mp4',
-    poster: IMAGES.machVacuumForming,
-  },
-  {
     id: 'hydraulic-cutting',
-    label: 'Hydraulic Blister Cutting',
+    badgeLabel: 'Production & Quality Setup',
+    tag: 'Original Video',
     title: 'Hydraulic Blister Cutting Machine Video',
     src: '/assets/images/Hydraulic blister cutting machine video.mp4',
     poster: IMAGES.machHydraulicCutting,
+    description:
+      'Original video recording of the Hydraulic Blister Cutting Machine in operation at Om Thermoformer, showcasing our production and quality setup.',
+    ctaLabel: 'View Infrastructure',
+    ctaRoute: PageRoute.INFRASTRUCTURE,
+    delay: 0,
+  },
+  {
+    id: 'auto-vacuum',
+    badgeLabel: 'Original Machine Video',
+    tag: 'Original Video',
+    title: 'Automatic Vacuum Forming Machine Video',
+    src: '/assets/images/Automatic vaccum forming machine video.mp4',
+    poster: IMAGES.machVacuumForming,
+    description:
+      'Watch our original machine demonstration right here with full playback, volume, and fullscreen controls.',
+    ctaLabel: 'Open Video Showcase',
+    ctaRoute: PageRoute.VIDEO_SHOWCASE,
+    delay: 0.12,
   },
 ];
 
@@ -118,24 +130,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const { openProductEnquiry, openMachineryEnquiry } = useEnquiryModal();
   const overviewRef = useRef<HTMLElement | null>(null);
   const sliderRef = useRef<HTMLDivElement | null>(null);
-  const homeVideoRef = useRef<HTMLVideoElement | null>(null);
-  const [activeVideoIdx, setActiveVideoIdx] = useState(0);
-  const [isVideoStarted, setIsVideoStarted] = useState(false);
+  const homeVideoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const [startedVideos, setStartedVideos] = useState<Record<string, boolean>>({});
 
-  const activeHomeVideo = HOME_ORIGINAL_VIDEOS[activeVideoIdx] ?? HOME_ORIGINAL_VIDEOS[0];
-
-  const handlePlayHomeVideo = () => {
-    setIsVideoStarted(true);
-    window.requestAnimationFrame(() => {
-      void homeVideoRef.current?.play();
-    });
+  const pauseOtherHomeVideos = (activeId: string) => {
+    for (const [id, el] of Object.entries(homeVideoRefs.current)) {
+      if (id !== activeId && el && !el.paused) {
+        el.pause();
+      }
+    }
   };
 
-  const handleSelectHomeVideo = (idx: number) => {
-    if (idx === activeVideoIdx) return;
-    homeVideoRef.current?.pause();
-    setActiveVideoIdx(idx);
-    setIsVideoStarted(false);
+  const handlePlayHomeVideo = (videoId: string) => {
+    pauseOtherHomeVideos(videoId);
+    setStartedVideos((prev) => ({ ...prev, [videoId]: true }));
+    window.requestAnimationFrame(() => {
+      void homeVideoRefs.current[videoId]?.play();
+    });
   };
 
   useGsapParallax(overviewRef, '[data-parallax]', 28);
@@ -738,128 +749,81 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </RevealSection>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
-            <RevealSection>
-              <article className="gold-border-card group bg-white rounded-sm overflow-hidden flex flex-col justify-between h-full">
-                <div>
-                  <div className="aspect-[16/9] overflow-hidden bg-light-blue">
-                    <SafeImage
-                      src={IMAGES.infraMachinery}
-                      alt="Machinery area reference"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="px-6 py-2.5 bg-grad-navy-royal text-white flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-gold-light">
-                      Reference Facility Visual
-                    </span>
-                    <span className="font-mono text-[11px] text-white">INFRA</span>
-                  </div>
-                  <div className="p-6 flex flex-col gap-2">
-                    <h3 className="font-headline text-2xl font-bold text-navy">
-                      Production &amp; Quality Setup
-                    </h3>
-                    <p className="text-[15px] leading-[24px] text-on-surface-variant">
-                      Explore our machinery bay, production area, quality inspection station, and
-                      material handling workflow.
-                    </p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(PageRoute.INFRASTRUCTURE)}
-                    className="group/btn inline-flex items-center gap-2 font-label text-sm font-bold text-royal hover:text-navy transition-colors"
-                  >
-                    <span>View Infrastructure</span>
-                    <ArrowRight
-                      className="w-4 h-4 text-gold-deep group-hover/btn:translate-x-1 transition-transform"
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-              </article>
-            </RevealSection>
-
-            <RevealSection delay={0.12}>
-              <article className="gold-border-card group bg-white rounded-sm overflow-hidden flex flex-col justify-between h-full shadow-md">
-                <div>
-                  <div className="relative aspect-[16/9] overflow-hidden bg-navy rounded-t-sm">
-                    <video
-                      ref={homeVideoRef}
-                      key={activeHomeVideo.src}
-                      src={encodeURI(activeHomeVideo.src)}
-                      poster={encodeURI(activeHomeVideo.poster)}
-                      controls={isVideoStarted}
-                      playsInline
-                      preload="metadata"
-                      onPlay={() => setIsVideoStarted(true)}
-                      aria-label={activeHomeVideo.title}
-                      className="w-full h-full object-contain bg-navy"
-                    >
-                      Your browser does not support HTML5 video playback.
-                    </video>
-
-                    {!isVideoStarted && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-navy/35">
-                        <button
-                          type="button"
-                          onClick={handlePlayHomeVideo}
-                          aria-label={`Play ${activeHomeVideo.title}`}
-                          className="w-16 h-16 rounded-full bg-grad-gold text-navy border-2 border-navy flex items-center justify-center shadow-xl hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            {HOME_ORIGINAL_VIDEOS.map((vid) => {
+              const isStarted = Boolean(startedVideos[vid.id]);
+              return (
+                <RevealSection key={vid.id} delay={vid.delay}>
+                  <article className="gold-border-card group bg-white rounded-sm overflow-hidden flex flex-col justify-between h-full shadow-md">
+                    <div>
+                      <div className="relative aspect-[16/9] overflow-hidden bg-navy rounded-t-sm">
+                        <video
+                          ref={(el) => {
+                            homeVideoRefs.current[vid.id] = el;
+                          }}
+                          src={encodeURI(vid.src)}
+                          poster={encodeURI(vid.poster)}
+                          controls={isStarted}
+                          playsInline
+                          preload="metadata"
+                          onPlay={() => {
+                            pauseOtherHomeVideos(vid.id);
+                            setStartedVideos((prev) => (prev[vid.id] ? prev : { ...prev, [vid.id]: true }));
+                          }}
+                          aria-label={vid.title}
+                          className="w-full h-full object-contain bg-navy"
                         >
-                          <Play className="w-7 h-7 fill-current ml-0.5" aria-hidden="true" />
-                        </button>
+                          Your browser does not support HTML5 video playback.
+                        </video>
+
+                        {!isStarted && (
+                          <div className="absolute inset-0 flex items-center justify-center bg-navy/35">
+                            <button
+                              type="button"
+                              onClick={() => handlePlayHomeVideo(vid.id)}
+                              aria-label={`Play ${vid.title}`}
+                              className="w-16 h-16 rounded-full bg-grad-gold text-navy border-2 border-navy flex items-center justify-center shadow-xl hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                            >
+                              <Play className="w-7 h-7 fill-current ml-0.5" aria-hidden="true" />
+                            </button>
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
 
-                  <div className="px-4 sm:px-6 py-2.5 bg-grad-navy-royal text-white flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-gold-light">
-                      Original Machine Video
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {HOME_ORIGINAL_VIDEOS.map((vid, idx) => (
-                        <button
-                          key={vid.id}
-                          type="button"
-                          onClick={() => handleSelectHomeVideo(idx)}
-                          className={`px-2 py-0.5 rounded-sm font-mono text-[10px] font-semibold uppercase tracking-wide transition-colors ${
-                            idx === activeVideoIdx
-                              ? 'bg-gold text-navy'
-                              : 'bg-royal/60 text-gold-light hover:bg-royal'
-                          }`}
-                        >
-                          {vid.label}
-                        </button>
-                      ))}
+                      <div className="px-4 sm:px-6 py-2.5 bg-grad-navy-royal text-white flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-gold-light">
+                          {vid.badgeLabel}
+                        </span>
+                        <span className="font-mono text-[11px] text-white uppercase tracking-wide">
+                          {vid.tag}
+                        </span>
+                      </div>
+
+                      <div className="p-6 flex flex-col gap-2">
+                        <h3 className="font-headline text-2xl font-bold text-navy">
+                          {vid.title}
+                        </h3>
+                        <p className="text-[15px] leading-[24px] text-on-surface-variant">
+                          {vid.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="p-6 flex flex-col gap-2">
-                    <h3 className="font-headline text-2xl font-bold text-navy">
-                      {activeHomeVideo.title}
-                    </h3>
-                    <p className="text-[15px] leading-[24px] text-on-surface-variant">
-                      Watch our original machine demonstration right here with full playback, volume,
-                      and fullscreen controls.
-                    </p>
-                  </div>
-                </div>
-                <div className="px-6 pb-6">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(PageRoute.VIDEO_SHOWCASE)}
-                    className="group/btn inline-flex items-center gap-2 font-label text-sm font-bold text-royal hover:text-navy transition-colors"
-                  >
-                    <span>Open Video Showcase</span>
-                    <ArrowRight
-                      className="w-4 h-4 text-gold-deep group-hover/btn:translate-x-1 transition-transform"
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-              </article>
-            </RevealSection>
+                    <div className="px-6 pb-6">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(vid.ctaRoute)}
+                        className="group/btn inline-flex items-center gap-2 font-label text-sm font-bold text-royal hover:text-navy transition-colors"
+                      >
+                        <span>{vid.ctaLabel}</span>
+                        <ArrowRight
+                          className="w-4 h-4 text-gold-deep group-hover/btn:translate-x-1 transition-transform"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  </article>
+                </RevealSection>
+              );
+            })}
           </div>
         </div>
       </section>
