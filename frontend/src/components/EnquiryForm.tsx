@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Loader2, MessageCircle, Phone, Send } from 'lucide-react';
-import { CATALOGUE_ITEMS, COMPANY_INFO } from '../data/siteData';
+import { CATALOGUE_ITEMS, COMPANY_INFO, MACHINERY_ITEMS } from '../data/siteData';
 import { submitEnquiryToBackend } from '../lib/api';
 import type { EnquiryCategory, EnquiryPrefill, EnquiryType } from '../types';
 import {
@@ -11,13 +11,14 @@ import {
   type FormSuccessState,
 } from './FormStatusNotice';
 
-export const PRODUCT_OPTIONS = CATALOGUE_ITEMS.filter((item) => item.category === 'packaging').map(
-  (item) => ({ id: item.id, name: item.name })
-);
-
-export const MACHINERY_OPTIONS = CATALOGUE_ITEMS.filter(
-  (item) => item.category === 'machinery' || item.category === 'dies'
+export const PRODUCT_OPTIONS = CATALOGUE_ITEMS.filter(
+  (item) => item.category === 'packaging' || item.category === 'dies'
 ).map((item) => ({ id: item.id, name: item.name }));
+
+export const MACHINERY_OPTIONS = MACHINERY_ITEMS.map((item) => ({
+  id: item.id,
+  name: item.title,
+}));
 
 const ENQUIRY_TYPES: EnquiryType[] = [
   'Product Enquiry',

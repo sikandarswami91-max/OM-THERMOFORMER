@@ -1,19 +1,25 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
-import { Modal } from '../components/Modal';
+import { ZoomIn } from 'lucide-react';
+import { ImagePreviewModal } from '../components/ImagePreviewModal';
 import { PageBanner } from '../components/PageBanner';
 import { SafeImage } from '../components/SafeImage';
-import { GALLERY_ITEMS } from '../data/siteData';
+import { GALLERY_ITEMS, VIDEO_ITEMS } from '../data/siteData';
 import type { GalleryCategory } from '../types';
 
 const GALLERY_TABS: { key: GalleryCategory; label: string }[] = [
-  { key: 'all', label: 'All Images' },
-  { key: 'machinery', label: 'Machinery Images' },
-  { key: 'products', label: 'Products Images' },
-  { key: 'packaging', label: 'Packaging Images' },
-  { key: 'reference', label: 'Industrial Reference Images' },
+  { key: 'all', label: `All Photos (${GALLERY_ITEMS.length})` },
+  {
+    key: 'machinery',
+    label: `Workshop Floor (${GALLERY_ITEMS.filter((i) => i.category === 'machinery').length})`,
+  },
+  {
+    key: 'reference',
+    label: `Factory & Facility (${GALLERY_ITEMS.filter((i) => i.category === 'reference').length})`,
+  },
 ];
+
+const FACILITY_VIDEOS = VIDEO_ITEMS.filter((v) => Boolean(v.videoUrl));
 
 interface GalleryPageProps {
   onBack?: () => void;
@@ -32,25 +38,15 @@ export function GalleryPage({ onBack, backLabel }: GalleryPageProps) {
   const activeItem =
     lightboxIndex !== null && visibleItems[lightboxIndex] ? visibleItems[lightboxIndex] : null;
 
-  const handlePrev = () => {
-    if (lightboxIndex === null || visibleItems.length < 2) return;
-    setLightboxIndex((lightboxIndex - 1 + visibleItems.length) % visibleItems.length);
-  };
-
-  const handleNext = () => {
-    if (lightboxIndex === null || visibleItems.length < 2) return;
-    setLightboxIndex((lightboxIndex + 1) % visibleItems.length);
-  };
-
   return (
-    <div className="bg-surface">
+    <div className="bg-surface overflow-x-clip">
       <PageBanner
         variant="gallery"
         onBack={onBack}
         backLabel={backLabel}
         kicker="Visual Archive"
-        title="Industrial & Product Gallery"
-        description="Filter by machinery, formed products, packaging applications, or industrial reference visuals. Click any image to inspect closely."
+        title="Factory & Workshop Gallery"
+        description="Explore genuine factory bays, workshop setups, quality inspection stations, and original facility videos from Om Thermoformer."
       />
 
       {/* Category Filter Tabs */}
@@ -86,7 +82,7 @@ export function GalleryPage({ onBack, backLabel }: GalleryPageProps) {
       </section>
 
       {/* Gallery Grid */}
-      <section className="py-16 lg:py-20 bg-grad-blue-white">
+      <section className="py-16 lg:py-20 bg-grad-blue-white border-b border-outline-variant">
         <motion.div
           layout
           className="max-w-[1280px] mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -104,12 +100,26 @@ export function GalleryPage({ onBack, backLabel }: GalleryPageProps) {
                 onClick={() => setLightboxIndex(idx)}
                 className="gold-border-card group text-left rounded-sm overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-light-blue border-b border-outline-variant">
-                  <SafeImage
+                <div className="relative aspect-[4/3] overflow-hidden bg-navy border-b border-outline-variant">
+                  <img
                     src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-70 pointer-events-none select-none"
                   />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-navy/15 pointer-events-none"
+                  />
+                  <div className="relative z-10 w-full h-full flex items-center justify-center p-2">
+                    <SafeImage
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
                 </div>
                 <div className="p-4 flex items-center justify-between gap-2 bg-white">
                   <div className="min-w-0">
@@ -131,51 +141,60 @@ export function GalleryPage({ onBack, backLabel }: GalleryPageProps) {
         </motion.div>
       </section>
 
-      {/* Lightbox Modal */}
-      <Modal
+      {/* Genuine Facility & Operation Videos */}
+      {FACILITY_VIDEOS.length > 0 && (
+        <section className="py-16 lg:py-20 bg-white">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+            <div className="mb-8 flex flex-col gap-1.5">
+              <span className="font-mono text-xs font-medium text-royal uppercase tracking-[0.14em]">
+                Original Videos
+              </span>
+              <h2 className="font-headline text-2xl sm:text-3xl font-extrabold text-navy">
+                Facility &amp; Machine Videos
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {FACILITY_VIDEOS.map((vid) => (
+                <article
+                  key={vid.id}
+                  className="gold-border-card rounded-sm overflow-hidden bg-white flex flex-col"
+                >
+                  <div className="aspect-[16/9] bg-navy">
+                    <video
+                      src={encodeURI(vid.videoUrl || '')}
+                      poster={encodeURI(vid.poster)}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      aria-label={vid.title}
+                      className="w-full h-full object-contain"
+                    >
+                      Your browser does not support HTML5 video playback.
+                    </video>
+                  </div>
+                  <div className="p-4 flex flex-col gap-1">
+                    <span className="font-mono text-[11px] font-medium text-royal uppercase tracking-wider">
+                      {vid.categoryLabel}
+                    </span>
+                    <h3 className="font-headline text-base font-bold text-navy">{vid.title}</h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Gallery Lightbox Modal with Zoom */}
+      <ImagePreviewModal
         isOpen={Boolean(activeItem)}
         onClose={() => setLightboxIndex(null)}
         title={activeItem?.title || ''}
         subtitle={activeItem?.categoryLabel}
-        maxWidthClass="max-w-3xl"
-        footer={
-          visibleItems.length > 1 && (
-            <div className="w-full flex items-center justify-between gap-4">
-              <span className="font-mono text-xs font-medium text-on-surface-variant tabular-nums">
-                {(lightboxIndex ?? 0) + 1} / {visibleItems.length}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-sm border border-outline-variant bg-white text-navy font-label text-xs font-semibold uppercase tracking-wider hover:bg-grad-navy-royal hover:text-white hover:border-navy transition-all"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                  <span>Previous</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded-sm border border-outline-variant bg-white text-navy font-label text-xs font-semibold uppercase tracking-wider hover:bg-grad-navy-royal hover:text-white hover:border-navy transition-all"
-                >
-                  <span>Next</span>
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )
-        }
-      >
-        {activeItem && (
-          <div className="p-4 bg-mist flex items-center justify-center">
-            <SafeImage
-              src={activeItem.image}
-              alt={activeItem.title}
-              className="w-full max-h-[65vh] object-contain rounded-sm border border-outline-variant bg-white"
-            />
-          </div>
-        )}
-      </Modal>
+        images={visibleItems.map((i) => i.image)}
+        initialIndex={lightboxIndex ?? 0}
+      />
     </div>
   );
 }

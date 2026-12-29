@@ -8,17 +8,57 @@ export const VERIFIED_PRODUCTS = [
     name: 'CUTTING DIES',
     category: 'Cutting Dies',
     description:
-      'Custom cutting dies manufactured by Om Thermoformer for accurate trimming and die-cutting requirements.',
+      'Custom cutting dies and aluminum forming molds manufactured by Om Thermoformer for accurate trimming and die-cutting requirements.',
     specifications: 'Technical Specifications Available on Request',
     enquiryCategory: 'custom-dies',
     isActive: true,
   },
   {
-    slug: 'roller-cutting-dies',
-    name: 'ROLLER CUTTING DIES',
-    category: 'Cutting Dies',
+    slug: 'blister-forming-dies-molds-set',
+    name: 'Blister Forming Dies & Molds Set',
+    category: 'Cutting Dies & Molds',
     description:
-      'Roller cutting dies manufactured by Om Thermoformer for roller die cutting applications.',
+      'Deep-cavity and multi-cell aluminum blister forming molds and dies.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'custom-dies',
+    isActive: true,
+  },
+  {
+    slug: 'twin-cavity-aluminum-blister-die',
+    name: 'Twin-Cavity Aluminum Blister Die',
+    category: 'Cutting Dies & Molds',
+    description:
+      'Twin-cavity contoured aluminum blister mold for hardware and tool packaging.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'custom-dies',
+    isActive: true,
+  },
+  {
+    slug: 'six-cavity-aluminum-blister-mold',
+    name: '6-Cavity Aluminum Blister Mold',
+    category: 'Cutting Dies & Molds',
+    description:
+      '6-cavity aluminum blister forming mold for uniform multi-piece production.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'custom-dies',
+    isActive: true,
+  },
+  {
+    slug: 'twelve-cavity-aluminum-blister-mold',
+    name: '12-Cavity Aluminum Blister Mold',
+    category: 'Cutting Dies & Molds',
+    description:
+      '12-cavity linear blister mold for slim consumer and brush blister packs.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'custom-dies',
+    isActive: true,
+  },
+  {
+    slug: 'custom-multi-cavity-blister-molds',
+    name: 'Custom Multi-Cavity Blister Forming Molds',
+    category: 'Cutting Dies & Molds',
+    description:
+      'Assorted custom multi-cavity aluminum molds built to exact product geometry.',
     specifications: 'Technical Specifications Available on Request',
     enquiryCategory: 'custom-dies',
     isActive: true,
@@ -172,6 +212,26 @@ export const VERIFIED_MACHINES = [
     category: 'Machines',
     description:
       'Rotary pneumatic press engineered to heat-seal clear blister shells securely onto printed cardboard backing cards.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'machinery',
+    isActive: true,
+  },
+  {
+    slug: 'pneumatic-press-machine',
+    name: 'Pneumatic Press Machine',
+    category: 'Machines',
+    description:
+      'Industrial Om Thermoformer pneumatic blister sealing and cutting press with digital timer, temperature control, and sliding feed table.',
+    specifications: 'Technical Specifications Available on Request',
+    enquiryCategory: 'machinery',
+    isActive: true,
+  },
+  {
+    slug: 'water-chiller-2-ton',
+    name: 'Water Chiller (2 Ton)',
+    category: 'Machines',
+    description:
+      '2-ton industrial water chiller unit designed to support consistent mold and platen cooling on thermoforming and sealing lines.',
     specifications: 'Technical Specifications Available on Request',
     enquiryCategory: 'machinery',
     isActive: true,
