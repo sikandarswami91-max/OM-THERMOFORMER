@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
-# Sitemap URL is automatically injected at build time when VITE_SITE_URL is configured.
+Sitemap: https://www.omthermoformer.com/sitemap.xml

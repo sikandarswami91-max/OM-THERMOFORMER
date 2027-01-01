@@ -11,7 +11,9 @@ function stripTrailingSlash(url: string): string {
  */
 export const SITE_CONFIG = {
   brandName: 'OM THERMOFORMER',
-  configuredSiteUrl: stripTrailingSlash(import.meta.env.VITE_SITE_URL || ''),
+  configuredSiteUrl: stripTrailingSlash(
+    import.meta.env.VITE_SITE_URL || 'https://www.omthermoformer.com'
+  ),
   apiBaseUrl: stripTrailingSlash(import.meta.env.VITE_API_URL || ''),
   gaMeasurementId: (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim(),
   gscVerification: (import.meta.env.VITE_GSC_VERIFICATION || '').trim(),

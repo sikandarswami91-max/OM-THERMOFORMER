@@ -4,6 +4,8 @@ import fs from 'fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
 
+const CANONICAL_DOMAIN = 'https://www.omthermoformer.com';
+
 const PUBLIC_SEO_ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/about-us', priority: '0.8', changefreq: 'monthly' },
@@ -20,9 +22,9 @@ export default defineConfig(({ mode }) => {
   const rootDir = import.meta.dirname;
   const frontendRoot = path.resolve(rootDir, 'frontend');
   const env = loadEnv(mode, frontendRoot, 'VITE_');
-  const siteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || '')
-    .trim()
-    .replace(/\/+$/, '');
+  const rawSiteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
+  const siteUrl = /^https?:\/\//i.test(rawSiteUrl) ? rawSiteUrl : CANONICAL_DOMAIN;
+  const sitemapOrigin = CANONICAL_DOMAIN;
   const gscVerification = (process.env.VITE_GSC_VERIFICATION || env.VITE_GSC_VERIFICATION || '').trim();
   const escapeAttr = (value: string): string =>
     value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -110,31 +112,29 @@ export default defineConfig(({ mode }) => {
           if (!fs.existsSync(resolvedOutDir)) return;
 
           const lastmod = new Date().toISOString().slice(0, 10);
-          if (siteUrl) {
-            const urlEntries = PUBLIC_SEO_ROUTES.map(
-              (r) => `  <url>
-    <loc>${siteUrl}${r.path}</loc>
+          const urlEntries = PUBLIC_SEO_ROUTES.map(
+            (r) => `  <url>
+    <loc>${sitemapOrigin}${r.path}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`
-            ).join('\n');
+          ).join('\n');
 
-            const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+          const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urlEntries}
 </urlset>
 `;
-            const robotsTxt = `User-agent: *
+          const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin
 
-Sitemap: ${siteUrl}/sitemap.xml
+Sitemap: ${sitemapOrigin}/sitemap.xml
 `;
-            fs.writeFileSync(path.resolve(resolvedOutDir, 'sitemap.xml'), sitemapXml, 'utf8');
-            fs.writeFileSync(path.resolve(resolvedOutDir, 'robots.txt'), robotsTxt, 'utf8');
-          }
+          fs.writeFileSync(path.resolve(resolvedOutDir, 'sitemap.xml'), sitemapXml, 'utf8');
+          fs.writeFileSync(path.resolve(resolvedOutDir, 'robots.txt'), robotsTxt, 'utf8');
         },
       },
     ],
