@@ -1,4 +1,4 @@
-import { COMPANY_INFO } from '../data/siteData';
+import { CATALOGUE_ITEMS, COMPANY_INFO, MACHINERY_ITEMS } from '../data/siteData';
 import { PageRoute } from '../types';
 import { buildCanonicalUrl, getCanonicalOrigin } from './siteConfig';
 
@@ -179,6 +179,49 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
     },
   };
 
+  const toAbsoluteMediaUrl = (mediaPath: string): string => {
+    const clean = encodeURI(mediaPath.trim());
+    if (/^https?:\/\//i.test(clean)) return clean;
+    return origin ? `${origin}${clean.startsWith('/') ? clean : `/${clean}`}` : clean;
+  };
+
+  /**
+   * Builds Schema.org CollectionPage + ItemList (using non-Product Thing items)
+   * for B2B quote-based catalogues so Google does not require e-commerce
+   * offers, prices, reviews, or aggregateRating fields.
+   */
+  const buildCollectionPage = (
+    pageRoute: PageRoute,
+    listName: string,
+    items: { name: string; description: string; image: string }[]
+  ): Record<string, unknown> => {
+    const pageUrl = buildCanonicalUrl(pageRoute);
+    const seo = PAGE_SEO[pageRoute];
+    return {
+      '@type': 'CollectionPage',
+      name: seo.title,
+      description: seo.description,
+      url: pageUrl,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': siteId },
+      mainEntity: {
+        '@type': 'ItemList',
+        name: listName,
+        numberOfItems: items.length,
+        itemListElement: items.map((entry, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Thing',
+            name: entry.name,
+            description: entry.description,
+            image: toAbsoluteMediaUrl(entry.image),
+          },
+        })),
+      },
+    };
+  };
+
   const graph: Record<string, unknown>[] = [website, organization, localBusiness];
 
   if (route && route !== PageRoute.HOME) {
@@ -203,62 +246,47 @@ export function buildStructuredData(route: PageRoute | null): Record<string, unk
   }
 
   if (route === PageRoute.PRODUCTS) {
-    graph.push({
-      '@type': 'ItemList',
-      name: 'OM THERMOFORMER Packaging Products',
-      itemListElement: [
-        'Blister Packaging',
-        'PVC Products',
-        'PET Products',
-        'Thermoformed Trays',
-        'Food Packaging',
-        'Pharmaceutical Packaging',
-        'Industrial Packaging',
-        'Custom Thermoformed Products',
-        'Hardware & Rod Blister Insert Trays',
-        'Multi-Cavity Trays & Long Strip Blisters',
-        'Deep-Drawn Blister Covers & Domes',
-        'Pharmaceutical Blister & Ampoule Trays',
-        'ESD Anti-Static Electronics Trays',
-        'Retail Hinged Clamshell Packs',
-      ].map((name, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: {
-          '@type': 'Product',
-          name,
-          brand: { '@type': 'Brand', name: COMPANY_INFO.name },
-          description: `${name} supplied by OM THERMOFORMER. Technical specifications available on request.`,
-        },
-      })),
-    });
+    const productItems = CATALOGUE_ITEMS.filter(
+      (item) =>
+        (item.category === 'packaging' || item.category === 'dies') &&
+        item.name?.trim() &&
+        item.shortDesc?.trim() &&
+        item.image?.trim()
+    ).map((item) => ({
+      name: item.name.trim(),
+      description: item.shortDesc.trim(),
+      image: item.image,
+    }));
+
+    graph.push(
+      buildCollectionPage(
+        PageRoute.PRODUCTS,
+        'OM THERMOFORMER Packaging Products & Cutting Dies',
+        productItems
+      )
+    );
   }
 
   if (route === PageRoute.MACHINERY) {
-    graph.push({
-      '@type': 'ItemList',
-      name: 'OM THERMOFORMER Machinery & Tooling',
-      itemListElement: [
-        'ROLLER DIE CUTTER & MACHINE',
-        '2 ROLLER CUTTING MACHINE',
-        'Vacuum Forming Machine',
-        'Blister Forming Machine',
-        'Thermoforming Machine',
-        'Hydraulic Cutting Machine',
-        'Blister Heat Sealing Machine',
-        'CUTTING DIES',
-        'ROLLER CUTTING DIES',
-      ].map((name, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: {
-          '@type': 'Product',
-          name,
-          brand: { '@type': 'Brand', name: COMPANY_INFO.name },
-          description: `${name} supplied by OM THERMOFORMER. Technical specifications available on request.`,
-        },
-      })),
-    });
+    const machineItems = MACHINERY_ITEMS.filter(
+      (item) =>
+        item.enquiryCategory !== 'custom-dies' &&
+        item.title?.trim() &&
+        item.description?.trim() &&
+        item.image?.trim()
+    ).map((item) => ({
+      name: item.title.trim(),
+      description: item.description.trim(),
+      image: item.image,
+    }));
+
+    graph.push(
+      buildCollectionPage(
+        PageRoute.MACHINERY,
+        'OM THERMOFORMER Thermoforming & Cutting Machinery',
+        machineItems
+      )
+    );
   }
 
   return {
