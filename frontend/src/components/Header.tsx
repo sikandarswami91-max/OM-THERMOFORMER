@@ -69,11 +69,18 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
             className="group flex items-center gap-2 sm:gap-2.5 min-w-0 shrink text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <span className="w-9 h-9 sm:w-10 sm:h-10 bg-[#F5D800] border border-[#D4A700] group-hover:border-navy transition-colors rounded-sm p-0.5 flex items-center justify-center shrink-0">
-              <img
-                src="/assets/om-logo.png"
-                alt="OM THERMOFORMER emblem"
-                className="w-full h-full object-contain"
-              />
+              <picture className="block w-full h-full">
+                <source srcSet="/assets/om-logo.webp" type="image/webp" />
+                <img
+                  src="/assets/om-logo.png"
+                  alt="OM THERMOFORMER emblem"
+                  width={256}
+                  height={256}
+                  loading="eager"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
+              </picture>
             </span>
             <div className="flex flex-col leading-none min-w-0">
               <span className="flex items-baseline gap-1 sm:gap-1.5 whitespace-nowrap">
@@ -184,11 +191,18 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
               <div className="flex items-center justify-between px-5 py-4 bg-grad-navy-royal text-white shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="w-9 h-9 bg-[#F5D800] border border-[#D4A700] p-0.5 rounded-sm shrink-0">
-                    <img
-                      src="/assets/om-logo.png"
-                      alt="OM THERMOFORMER emblem"
-                      className="w-full h-full object-contain"
-                    />
+                    <picture className="block w-full h-full">
+                      <source srcSet="/assets/om-logo.webp" type="image/webp" />
+                      <img
+                        src="/assets/om-logo.png"
+                        alt="OM THERMOFORMER emblem"
+                        width={256}
+                        height={256}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain"
+                      />
+                    </picture>
                   </span>
                   <div className="flex flex-col leading-none min-w-0">
                     <span

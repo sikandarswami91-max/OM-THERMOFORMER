@@ -5,16 +5,28 @@ interface SafeImageProps {
   src: string;
   alt: string;
   className?: string;
+  pictureClassName?: string;
   fallbackLabel?: string;
   loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  webpSrcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
 }
 
 export function SafeImage({
   src,
   alt,
   className = '',
+  pictureClassName = 'block w-full',
   fallbackLabel,
   loading = 'lazy',
+  fetchPriority,
+  webpSrcSet,
+  sizes,
+  width,
+  height,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -37,16 +49,31 @@ export function SafeImage({
     );
   }
 
-  return (
+  const resolvedPriority = fetchPriority ?? (loading === 'eager' ? 'high' : 'auto');
+  const imgElement = (
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      sizes={webpSrcSet ? undefined : sizes}
       loading={loading}
       decoding={loading === 'eager' ? 'sync' : 'async'}
-      fetchPriority={loading === 'eager' ? 'high' : 'auto'}
+      fetchPriority={resolvedPriority}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
     />
   );
+
+  if (webpSrcSet) {
+    return (
+      <picture className={pictureClassName}>
+        <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
+        {imgElement}
+      </picture>
+    );
+  }
+
+  return imgElement;
 }

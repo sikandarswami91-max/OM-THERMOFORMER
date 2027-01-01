@@ -97,18 +97,23 @@ export function PreloaderOverlay() {
                 }}
                 className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#F5D800] border-[4px] border-[#D4AF37] overflow-hidden shadow-2xl flex items-center justify-center"
               >
-                <motion.img
-                  src="/assets/om-logo.png"
-                  alt=""
-                  initial={{ scale: 1.18, opacity: 0 }}
-                  animate={{ scale: 1.06, opacity: 1 }}
-                  transition={{
-                    delay: 0.25,
-                    duration: 0.65,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="w-full h-full object-cover"
-                />
+                <picture className="block w-full h-full">
+                  <source srcSet="/assets/om-logo.webp" type="image/webp" />
+                  <motion.img
+                    src="/assets/om-logo.png"
+                    alt=""
+                    width={256}
+                    height={256}
+                    initial={{ scale: 1.18, opacity: 0 }}
+                    animate={{ scale: 1.06, opacity: 1 }}
+                    transition={{
+                      delay: 0.25,
+                      duration: 0.65,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
               </motion.div>
             </div>
 

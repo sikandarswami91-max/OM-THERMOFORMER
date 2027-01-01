@@ -3,7 +3,7 @@ import { Factory, Layers, Package, PenTool } from 'lucide-react';
 import { ImageReveal, RevealSection } from '../components/MotionPrimitives';
 import { PageBanner } from '../components/PageBanner';
 import { SafeImage } from '../components/SafeImage';
-import { IMAGES } from '../data/siteData';
+import { IMAGES, RESPONSIVE_IMAGE_VARIANTS } from '../data/siteData';
 
 const CAPABILITIES = [
   {
@@ -82,8 +82,13 @@ export function AboutPage({ onBack, backLabel }: AboutPageProps) {
             <ImageReveal className="relative rounded-sm border border-outline-variant bg-white shadow-lg">
               <SafeImage
                 src={IMAGES.aboutOverview}
+                webpSrcSet={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.webpSrcSet}
+                sizes={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.sizes}
+                width={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.width}
+                height={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.height}
                 alt="Thermoforming manufacturing facility"
                 className="w-full aspect-[16/10] object-cover hover:scale-105 transition-transform duration-700"
+                loading="lazy"
               />
               <div className="px-4 py-2.5 border-t border-outline-variant flex items-center justify-between bg-white">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-royal">

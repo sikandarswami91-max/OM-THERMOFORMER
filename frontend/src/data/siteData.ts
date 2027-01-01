@@ -94,6 +94,23 @@ export const IMAGES = {
     '/assets/aistudio/WhatsApp_Image_2026-12-21_at_11.55.45_PM_32683f23.jpeg',
 };
 
+export const RESPONSIVE_IMAGE_VARIANTS = {
+  heroPlant: {
+    webpSrcSet:
+      '/assets/images/hero_plant-480.webp 480w, /assets/images/hero_plant-800.webp 800w, /assets/images/hero_plant.webp 1376w',
+    sizes: '(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) calc(100vw - 48px), 1232px',
+    width: 1376,
+    height: 768,
+  },
+  aboutOverview: {
+    webpSrcSet:
+      '/assets/images/about_overview_facility-480.webp 480w, /assets/images/about_overview_facility-800.webp 800w, /assets/images/about_overview_facility.webp 1376w',
+    sizes: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), 616px',
+    width: 1376,
+    height: 768,
+  },
+} as const;
+
 export const CATALOGUE_ITEMS: CatalogueItem[] = [
   // Packaging Products (11 — every item has its own unique image)
   {

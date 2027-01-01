@@ -18,11 +18,18 @@ export function Footer({ onNavigate }: FooterProps) {
             className="flex items-center gap-2.5 sm:gap-3 self-start max-w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <span className="w-11 h-11 sm:w-12 sm:h-12 bg-[#F5D800] p-1 rounded-sm border border-[#D4A700] flex items-center justify-center shrink-0">
-              <img
-                src="/assets/om-logo.png"
-                alt="OM THERMOFORMER emblem"
-                className="w-full h-full object-contain"
-              />
+              <picture className="block w-full h-full">
+                <source srcSet="/assets/om-logo.webp" type="image/webp" />
+                <img
+                  src="/assets/om-logo.png"
+                  alt="OM THERMOFORMER emblem"
+                  width={256}
+                  height={256}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
+              </picture>
             </span>
             <div className="flex flex-col leading-none min-w-0">
               <span className="flex items-baseline gap-1.5 whitespace-nowrap">

@@ -34,6 +34,7 @@ import {
   FEATURED_HOME_MACHINERY,
   FEATURED_HOME_PACKAGING,
   IMAGES,
+  RESPONSIVE_IMAGE_VARIANTS,
 } from '../data/siteData';
 import type { EnquiryPrefill } from '../types';
 import { PageRoute } from '../types';
@@ -244,9 +245,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="aspect-[16/9] sm:aspect-[21/9] bg-light-blue overflow-hidden">
               <SafeImage
                 src={IMAGES.heroPlant}
+                webpSrcSet={RESPONSIVE_IMAGE_VARIANTS.heroPlant.webpSrcSet}
+                sizes={RESPONSIVE_IMAGE_VARIANTS.heroPlant.sizes}
+                width={RESPONSIVE_IMAGE_VARIANTS.heroPlant.width}
+                height={RESPONSIVE_IMAGE_VARIANTS.heroPlant.height}
+                pictureClassName="block w-full h-full"
                 alt="Industrial thermoforming machinery line"
                 className="w-full h-full object-cover object-center"
                 loading="eager"
+                fetchPriority="high"
               />
             </div>
           </motion.div>
@@ -326,8 +333,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <ImageReveal className="rounded-sm border border-outline-variant bg-white shadow-lg">
                 <SafeImage
                   src={IMAGES.aboutOverview}
+                  webpSrcSet={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.webpSrcSet}
+                  sizes={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.sizes}
+                  width={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.width}
+                  height={RESPONSIVE_IMAGE_VARIANTS.aboutOverview.height}
                   alt="Thermoforming production floor overview"
                   className="w-full aspect-[16/10] object-cover hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
                 />
                 <div className="px-5 py-3 bg-white border-t border-outline-variant flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-royal">
