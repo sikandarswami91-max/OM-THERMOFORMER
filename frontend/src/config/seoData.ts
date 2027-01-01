@@ -14,73 +14,73 @@ export const PAGE_SEO: Record<PageRoute, PageSeoMeta> = {
   [PageRoute.HOME]: {
     title: 'OM THERMOFORMER | Thermoforming Machinery & Packaging',
     description:
-      'OM THERMOFORMER supplies thermoforming machinery, vacuum forming units, hydraulic cutting machines, PVC and PET trays, and sheet raw materials in Faridabad.',
+      'OM THERMOFORMER supplies thermoforming, vacuum forming & hydraulic cutting machines, blister packaging, PVC & PET trays, and cutting dies in Faridabad.',
     keywords:
-      'OM THERMOFORMER, thermoforming machine manufacturer, vacuum forming machine manufacturer, hydraulic cutting machine, thermoformed packaging solutions',
+      'OM THERMOFORMER, thermoforming machine, vacuum forming machine, hydraulic cutting machine, blister packaging, PVC trays, PET trays, cutting dies, Faridabad',
     breadcrumbLabel: 'Home',
   },
   [PageRoute.ABOUT]: {
-    title: 'About Us | OM THERMOFORMER Ballabgarh, Faridabad',
+    title: 'About Us | OM THERMOFORMER Faridabad, Haryana',
     description:
-      'Learn about OM THERMOFORMER, an industrial supplier of thermoforming machinery, formed plastic packaging, cutting dies, and thermoplastic sheets.',
+      'Learn about OM THERMOFORMER in Samaypur Colony, Faridabad—industrial manufacturer of thermoforming machinery, blister packaging, trays, and cutting dies.',
     keywords:
-      'OM THERMOFORMER Faridabad, industrial thermoforming supplier, packaging partner Ballabgarh, cutting and sealing dies',
+      'OM THERMOFORMER Faridabad, Samaypur Colony Faridabad, industrial packaging supplier Haryana, blister packaging manufacturer, cutting dies',
     breadcrumbLabel: 'About Us',
   },
   [PageRoute.PRODUCTS]: {
-    title: 'Products Catalogue | Blister, PVC & PET Trays',
+    title: 'Products Catalogue | Blister, PVC & PET | OM THERMOFORMER',
     description:
-      'Browse blister packaging, PVC trays, PET trays, food containers, industrial trays, and thermoforming machinery from OM THERMOFORMER.',
+      'Browse blister packaging, PVC & PET trays, ESD electronics trays, pharmaceutical blisters, food trays, and precision cutting dies from OM THERMOFORMER.',
     keywords:
-      'PVC tray manufacturer, PET tray manufacturer, blister packaging, thermoformed trays, food packaging trays',
+      'blister packaging, PVC trays, PET trays, thermoformed trays, ESD trays, food packaging trays, cutting dies, OM THERMOFORMER',
     breadcrumbLabel: 'Products',
   },
   [PageRoute.MACHINERY]: {
-    title: 'Thermoforming Machinery & Dies | Om Thermoformer',
+    title: 'Thermoforming & Cutting Machinery | OM THERMOFORMER',
     description:
-      'Explore roller die cutter & machine, 2 roller cutting machine, vacuum forming machines, hydraulic cutting machines, cutting dies, and roller cutting dies.',
+      'Explore vacuum forming, blister forming, thermoforming, hydraulic cutting, roller die cutting, and heat sealing machines manufactured by OM THERMOFORMER.',
     keywords:
-      'roller die cutter machine, 2 roller cutting machine, vacuum forming machine, hydraulic cutting machine, cutting dies, roller cutting dies',
+      'vacuum forming machine, blister forming machine, thermoforming machine, hydraulic cutting machine, roller die cutter, blister heat sealing machine',
     breadcrumbLabel: 'Machinery',
   },
   [PageRoute.PACKAGING_SOLUTIONS]: {
     title: 'Thermoformed Packaging Solutions | OM THERMOFORMER',
     description:
-      'Application-focused thermoformed packaging for retail display, food presentation, industrial transit protection, and custom cavity tooling.',
+      'Application-focused PVC, PET, APET & HIPS blister packaging, retail clamshells, ESD electronics trays, and industrial transit protection solutions.',
     keywords:
-      'thermoformed packaging solutions, retail blister packaging, industrial component trays, custom plastic packaging',
+      'thermoformed packaging solutions, blister packaging, PET clamshells, PVC industrial trays, custom plastic packaging',
     breadcrumbLabel: 'Packaging Solutions',
   },
   [PageRoute.INFRASTRUCTURE]: {
-    title: 'Infrastructure & Facility Zones | OM THERMOFORMER',
+    title: 'Infrastructure & Facility | OM THERMOFORMER Faridabad',
     description:
-      'Overview of operational zones for thermoforming machinery, sheet forming, equipment assembly, quality checks, and raw material handling.',
+      'Explore OM THERMOFORMER facility zones in Faridabad covering thermoforming machinery lines, quality inspection, blister cutting, and die tooling setups.',
     keywords:
-      'OM THERMOFORMER infrastructure, thermoforming facility Faridabad, industrial packaging zones',
+      'OM THERMOFORMER infrastructure, thermoforming facility Faridabad, quality inspection packaging, industrial machinery bay',
     breadcrumbLabel: 'Infrastructure',
   },
   [PageRoute.GALLERY]: {
     title: 'Industrial & Product Gallery | OM THERMOFORMER',
     description:
-      'View machinery, blister packaging, PVC and PET trays, and industrial reference visuals from OM THERMOFORMER in Ballabgarh, Faridabad.',
+      'View thermoforming machines, hydraulic cutters, PVC & PET blister trays, clamshells, and custom cutting dies from OM THERMOFORMER in Faridabad.',
     keywords:
-      'thermoforming machine photos, blister tray gallery, PVC PET tray images, OM THERMOFORMER gallery',
+      'thermoforming machine photos, blister tray gallery, PVC PET trays, cutting dies gallery, OM THERMOFORMER Faridabad',
     breadcrumbLabel: 'Gallery',
   },
   [PageRoute.VIDEO_SHOWCASE]: {
     title: 'Machinery & Packaging Videos | OM THERMOFORMER',
     description:
-      'Watch thermoforming machinery overviews, vacuum forming workflow demonstrations, and blister packaging product showcases from OM THERMOFORMER.',
+      'Watch automatic vacuum forming and hydraulic blister cutting machine demonstrations, forming workflows, and packaging product videos by OM THERMOFORMER.',
     keywords:
-      'thermoforming machine video, vacuum forming demo, blister packaging showcase',
+      'hydraulic blister cutting machine video, vacuum forming machine video, thermoforming machinery demo, OM THERMOFORMER videos',
     breadcrumbLabel: 'Video Showcase',
   },
   [PageRoute.CONTACT]: {
     title: 'Contact & Enquiry | OM THERMOFORMER Faridabad',
     description:
-      'Contact OM THERMOFORMER in Ballabgarh, Faridabad for thermoforming machinery, PVC and PET trays, custom dies, or sheet material quotations.',
+      'Contact OM THERMOFORMER at Samaypur Colony, Faridabad for thermoforming machinery, PVC & PET trays, blister packaging, and custom cutting die enquiries.',
     keywords:
-      'contact OM THERMOFORMER, thermoforming enquiry Faridabad, packaging quote Ballabgarh',
+      'contact OM THERMOFORMER, Samaypur Colony Faridabad, thermoforming machinery enquiry, blister packaging quote, cutting die enquiry',
     breadcrumbLabel: 'Contact Us',
   },
 };
